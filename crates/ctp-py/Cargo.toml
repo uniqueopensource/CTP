@@ -1,0 +1,17 @@
+[package]
+name="ctp-py"
+version.workspace=true
+edition.workspace=true
+license.workspace=true
+repository.workspace=true
+[lib]
+name="_native"
+crate-type=["cdylib","rlib"]
+[dependencies]
+ctp-core.workspace=true
+serde_json.workspace=true
+hex.workspace=true
+pyo3={version="0.25",features=["abi3-py39"]}
+time.workspace=true
+[features]
+extension-module=["pyo3/extension-module"]

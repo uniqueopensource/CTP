@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync,openSync,closeSync} from 'node:fs';
+import {WASI} from 'node:wasi';
+import assert from 'node:assert/strict';
+import {Session,initSync} from '../dist/wasm/ctp.js';
+initSync({module:readFileSync('dist/wasm/ctp_bg.wasm')});
+const s=new Session('',0), x='😀 hello world a@b.test';
+const envelope=s.transform(x,'pack+shield',0);
+assert.equal(JSON.parse(envelope).payload,'😀 hello world [[EMAIL_1]]');
+assert.equal(s.unpack(envelope,0),x);s.free();
+writeFileSync('target/wasi.in',JSON.stringify({mode:'shield',text:x})+'\n');
+const stdin=openSync('target/wasi.in','r'),stdout=openSync('target/wasi.out','w');
+const wasi=new WASI({version:'preview1',stdin,stdout,returnOnExit:true});
+const {instance}=await WebAssembly.instantiate(readFileSync('dist/ctp-wasi.wasm'),wasi.getImportObject());
+assert.equal(wasi.start(instance),0);closeSync(stdin);closeSync(stdout);
+assert.equal(JSON.parse(readFileSync('target/wasi.out','utf8')).payload,'😀 hello world [[EMAIL_1]]');
+console.log('PASS browser Wasm module and WASI stdin');

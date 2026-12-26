@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+[project]
+name="ctp-protocol"
+version="0.1.0"
+description="Local reversible context packing and privacy filters"
+requires-python=">=3.9"
+license="MIT OR Apache-2.0"
+[project.scripts]
+ctp-protocol="ctp_protocol:main"
+[tool.maturin]
+module-name="ctp_protocol._native"
+python-source="python"
+features=["extension-module"]
