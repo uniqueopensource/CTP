@@ -87,16 +87,18 @@ Savings measure the immediate prompt. Some views retain only a sample and a refe
 
 ## Distribution
 
-The repository is the source of this build. External publishing is gated. The following commands describe intended installation after each channel has been published and verified. Do not assume these package names currently resolve to this build.
+Use the [GitHub release](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) for native executables, the VSIX, browser packages, SDK archives and FFI. [All 35 asset checksums](reports/SHA256SUMS) were verified after download. [Linux integration results](reports/verified-linux.txt) cover the published musl executable.
+
+The [Rust CLI](https://crates.io/crates/ctp-cli/0.1.0), [core](https://crates.io/crates/ctp-core/0.1.0) and [benchmark](https://crates.io/crates/ctp-bench/0.1.0) are available on crates.io. Docker Hub carries the tagged Linux image. The other stores have separate approval processes. Check the [release guide](docs/RELEASE.md) before using a registry name.
 
 | Channel | Command after release |
 | :--- | :--- |
 | GitHub archive | `curl -fLO https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-0.1.0-x86_64-unknown-linux-musl.tar.gz` |
-| Homebrew | `brew install uniqueopensource/tap/ctp` |
-| WinGet | `winget install --exact UniqueOSS.CTP` |
+| Homebrew | `brew tap uniqueopensource/ctp https://github.com/uniqueopensource/CTP && brew install uniqueopensource/ctp/ctp` |
+| Scoop | `scoop install https://raw.githubusercontent.com/uniqueopensource/CTP/main/distribution/ctp.json` |\n| WinGet after listing | `winget install --exact UniqueOSS.CTP` |
 | Node | `npx @uniqueoss/ctp@0.1.0 doctor` |
 | Python | `uvx ctp-protocol@0.1.0 pipe` |
 | Cargo | `cargo install --locked ctp-cli --version 0.1.0` |
-| Docker | `docker run --rm -i ghcr.io/uniqueopensource/ctp:0.1.0 pipe --no-store` |
+| Docker | `docker run --rm -i uniqueoss/ctp:0.1.0 pipe --no-store` |
 
 Check archive hashes against the release checklist before extracting. See [release procedures](docs/RELEASE.md), [contributing](CONTRIBUTING.md) and both [MIT](LICENSE-MIT) and [Apache](LICENSE-APACHE) license texts.

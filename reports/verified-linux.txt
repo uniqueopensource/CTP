@@ -1,0 +1,4 @@
+PASS CLI, JSON Schema, CBOR, encrypted persistence, audit, signatures and exit codes
+PASS six provider routes, SSE splits, JSON and CBOR negotiation, expansion, masking, restoration and origin checks
+Tokens saved 135 | Secrets masked 1 | Latency 0.693 ms | Receipt verified
+PASS MCP stdio, HTTP metadata checks, tool listing and wrapped server result
