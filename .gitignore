@@ -1,0 +1,15 @@
+target/
+node_modules/
+dist/
+*.vsix
+*.key
+*.sqlite*
+*.session
+/ctp.toml
+__pycache__/
+.venv/
+*.whl
+*.so
+*.tgz
+.env
+*.ndjson
