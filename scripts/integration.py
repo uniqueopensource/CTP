@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert email.encode() not in y.stdout+y.stderr+Path('proof.json').read_bytes()
     assert 'vault_ref' not in doc and sid.encode() not in y.stdout
     assert all(email.encode() not in f.read_bytes() for f in Path('local').iterdir() if f.is_file())
-    Path('out').write_text(doc['payload'])
+    Path('out').write_bytes(doc['payload'].encode('utf8'))
     assert c('unpack','--session',sid,data=y.stdout).stdout==raw
     assert c('unshield','--session',sid,data=b'Hi [[EMAIL_1]]').stdout==('Hi '+email).encode()
     other=c('pipe','--json',data=raw.replace(b'alice',b'bobby'))

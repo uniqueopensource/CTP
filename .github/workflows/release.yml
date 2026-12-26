@@ -13,7 +13,7 @@ on:
       channel:
         type: choice
         description: Channel to publish after verification
-        options: [artifacts, github, crates, npm, python, containers, editors, mcp]
+        options: [artifacts, github, ghcr, crates, npm, python, containers, editors, mcp]
         default: artifacts
 permissions:
   contents: read
@@ -24,7 +24,6 @@ jobs:
   checks:
     uses: ./.github/workflows/ci.yml
   native:
-    needs: checks
     strategy:
       fail-fast: false
       matrix:
@@ -68,7 +67,7 @@ jobs:
           name: native-${{ matrix.target }}
           path: artifacts/
   stage:
-    needs: native
+    needs: [checks, native]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -125,7 +124,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd artifacts
-          gh release create v0.1.0 --repo uniqueopensource/CTP --target "$GITHUB_SHA" --title 'CTP 0.1.0' --generate-notes ./*.tar.gz ./*.zip ./*.vsix ./*.tgz ./*.whl ./*.wasm server.json SHA256SUMS
+          gh release create v0.1.0 --repo uniqueopensource/CTP --target "$GITHUB_SHA" --title 'CTP 0.1.0' --notes-file ../docs/NOTES.md ./*.tar.gz ./*.zip ./*.vsix ./*.tgz ./*.whl ./*.wasm server.json SHA256SUMS
+      - if: inputs.channel == 'github' || inputs.channel == 'ghcr'
+        name: Publish the tested static executables to GitHub Container Registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for arch in x86_64 aarch64; do
+            dest=target/$arch-unknown-linux-musl/release
+            mkdir -p "$dest"
+            tar -xzf "artifacts/ctp-0.1.0-$arch-unknown-linux-musl.tar.gz" -C "$dest" ctp
+          done
+          python3 scripts/oci.py
+          sudo apt-get update -qq
+          sudo apt-get install -y skopeo
+          printf '%s' "$GH_TOKEN" | skopeo login --username "$GITHUB_ACTOR" --password-stdin ghcr.io
+          skopeo copy --all oci:dist/oci:0.1.0 docker://ghcr.io/uniqueopensource/ctp:0.1.0
+          skopeo inspect --raw docker://ghcr.io/uniqueopensource/ctp:0.1.0 | jq -e '[.manifests[].platform.architecture] | sort == ["amd64","arm64"]'
       - if: inputs.channel == 'crates'
         uses: dtolnay/rust-toolchain@stable
       - if: inputs.channel == 'crates'

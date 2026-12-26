@@ -1,17 +1,17 @@
 # Release 0.1.0
 
-The build is private until the owner chooses to release it. Normal checks have read access. The release workflow defaults to packaging only. Review data handling, the audit report and account ownership before approving external distribution. Configure reviewers for the GitHub release environment. The only publishing job accepts a manual request on main in uniqueopensource/CTP with publish enabled, the intended channel selected and the exact confirmation text `PUBLISH CTP 0.1.0`.
+Normal checks have read access. The release workflow defaults to packaging only. Review data handling, the audit report and account ownership before approving external distribution. Configure reviewers for the GitHub release environment. The only publishing job accepts a manual request on main in uniqueopensource/CTP with publish enabled, the intended channel selected and the exact confirmation text `PUBLISH CTP 0.1.0`.
 
 Every channel runs CI and the native build matrix first. Keep the source commit fixed across releases. Review the staging checksums for that run. Confirm ownership of each registry name before using a channel. A partial publication is not transactional. Inspect the registry for existing versions before a retry.
 
 | Destination | Packaging or publication path | Remaining owner action |
 | :--- | :--- | :--- |
-| GitHub Releases | github channel packages seven native targets and common artifacts with SHA256SUMS | Confirm visibility and selected commit |
+| GitHub Releases | github channel publishes GHCR and packages seven native targets and common artifacts with SHA256SUMS | Confirm visibility and selected commit |
 | crates.io | crates channel publishes core, benchmark dependency, then CLI | Configure CARGO_REGISTRY_TOKEN and verify names |
 | npm | npm channel publishes five native resolver packages, Wasm, then the JS SDK | Configure NPM_TOKEN for uniqueoss |
 | PyPI | python channel publishes compiled wheels | Configure trusted publishing for ctp-protocol |
 | Docker Hub | containers channel publishes uniqueoss/ctp | Supply DOCKERHUB_USER and DOCKERHUB_TOKEN |
-| GHCR | containers channel publishes ghcr.io/uniqueopensource/ctp | Permit packages write for the workflow |
+| GHCR | github or ghcr channel publishes ghcr.io/uniqueopensource/ctp | Permit packages write for the workflow |
 | MCP Registry | mcp channel uses GitHub OIDC and signed publisher binaries | Publish npm first, validate registry ownership |
 | Visual Studio Marketplace | editors channel uses the packaged VSIX | Configure VSCE_PAT |
 | Open VSX | editors channel reuses the VSIX | Configure OVSX_PAT and publisher rights |

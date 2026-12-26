@@ -5,6 +5,8 @@ on:
   workflow_call:
 permissions:
   contents: read
+env:
+  PYTHONUTF8: "1"
 jobs:
   native:
     strategy:
@@ -49,7 +51,11 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: cargo install wasm-bindgen-cli --version 0.2.114 --locked
+      - name: Install verified wasm-bindgen CLI
+        run: |
+          curl -fsSL --retry 3 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.114/wasm-bindgen-0.2.114-x86_64-unknown-linux-musl.tar.gz -o /tmp/cli.tar.gz
+          echo 'ce21be002bdbc22ede2a5cf250cb801d2106956fc3c529c75d9452729db3490c  /tmp/cli.tar.gz' | sha256sum -c -
+          tar xf /tmp/cli.tar.gz --strip-components=1 -C "$HOME/.cargo/bin" --wildcards '*/wasm-bindgen'
       - run: scripts/wasm.sh
       - run: cargo build --locked --release -p ctp-cli
       - run: npm ci && npm test && npm run package
