@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "ghp_Example1234567890Synthetic",
+  "expected": "[[KEY_1]]",
+  "split": true
+}

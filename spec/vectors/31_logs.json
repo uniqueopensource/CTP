@@ -1,0 +1,6 @@
+{
+  "mode": "pack",
+  "input": "INFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nINFO boot complete\nERROR stop\n",
+  "policy": "[pack]\ncontent_type=\"logs\"",
+  "contains": "@ref:"
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "2001:db8::1",
+  "expected": "[[IPV6_1]]",
+  "split": true
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "postgres://alice:example@db.local/dev",
+  "expected": "[[DB_URI_1]]",
+  "split": true
+}

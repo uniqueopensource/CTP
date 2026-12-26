@@ -1,0 +1,6 @@
+{
+  "mode": "pack",
+  "input": "id,name\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n1,lime\n",
+  "policy": "[pack]\ncontent_type=\"table\"",
+  "contains": "@ref:"
+}

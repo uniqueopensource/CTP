@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "123-45-6789",
+  "expected": "[[SSN_1]]",
+  "split": true
+}

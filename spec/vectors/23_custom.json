@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "ticket42",
+  "policy": "[shield]\ncustom=[\"ticket[0-9]+\"]",
+  "expected": "[[CUSTOM_1]]"
+}

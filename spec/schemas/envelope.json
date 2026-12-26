@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/ctp/schemas/envelope.json",
+  "type": "object",
+  "properties": {
+    "ctp_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "enum": [
+        "pack",
+        "shield",
+        "pack+shield",
+        "passthrough"
+      ]
+    },
+    "payload": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "input_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "output_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "est_tokens_in": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "est_tokens_out": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "masked_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "savings_pct": {
+          "type": "integer"
+        },
+        "latency_us": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "content_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "input_bytes",
+        "output_bytes",
+        "est_tokens_in",
+        "est_tokens_out",
+        "masked_count",
+        "savings_pct",
+        "latency_us",
+        "content_type"
+      ]
+    },
+    "receipt": {
+      "$ref": "receipt.json"
+    },
+    "pointers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "digest",
+          "start",
+          "end"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "ctp_version",
+    "mode",
+    "payload",
+    "stats",
+    "receipt"
+  ]
+}

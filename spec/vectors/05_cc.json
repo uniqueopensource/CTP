@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "4111111111111111",
+  "expected": "[[CC_1]]",
+  "split": true
+}

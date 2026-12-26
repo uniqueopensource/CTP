@@ -1,0 +1,6 @@
+{
+  "mode": "pack",
+  "input": "12345678",
+  "policy": "[pack]\nmax_tokens=1",
+  "block": true
+}

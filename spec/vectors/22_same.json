@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "😄 a@b.org a@b.org",
+  "expected": "😄 [[EMAIL_1]] [[EMAIL_1]]",
+  "split": true
+}

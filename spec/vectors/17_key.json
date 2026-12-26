@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "sk_live_Example1234567890Synthetic",
+  "expected": "[[KEY_1]]",
+  "split": true
+}

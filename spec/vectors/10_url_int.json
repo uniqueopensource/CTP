@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "http://intranet.local/home",
+  "expected": "[[URL_INT_1]]",
+  "split": true
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "192.0.2.4",
+  "expected": "[[IPV4_1]]",
+  "split": true
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "dev@example.test",
+  "expected": "[[EMAIL_1]]",
+  "split": true
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "eyJhbGciOiJub25lIn0.eyJpZCI6MTIzNH0.abcdefgh",
+  "expected": "[[JWT_1]]",
+  "split": true
+}

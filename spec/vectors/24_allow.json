@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "a@b.org",
+  "policy": "[shield]\nallow_domains=[\"b.org\"]",
+  "expected": "a@b.org"
+}

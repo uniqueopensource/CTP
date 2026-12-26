@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "SG.Example1234567890Synthetic",
+  "expected": "[[KEY_1]]",
+  "split": true
+}

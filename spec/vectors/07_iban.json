@@ -1,0 +1,6 @@
+{
+  "mode": "shield",
+  "input": "GB82WEST12345698765432",
+  "expected": "[[IBAN_1]]",
+  "split": true
+}

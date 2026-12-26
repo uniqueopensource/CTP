@@ -1,0 +1,6 @@
+{
+  "mode": "pack",
+  "input": "fn main() {\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n    println!(\"demo\");\n}",
+  "policy": "[pack]\ncontent_type=\"rust\"",
+  "contains": "@ref:"
+}
