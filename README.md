@@ -6,11 +6,15 @@ Send a smaller view of a file to a model, keep its original values on your devic
 
 **0.1.0 · Protocol 1.0 · MIT OR Apache-2.0**
 
+[Download CTP](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) · [Read the illustrated guide](docs/CTPguide.pdf) · [Watch the 38 second demo](https://github.com/uniqueopensource/CTP/raw/refs/heads/main/docs/CTPdemo.mp4)
+
 [Specification](spec/CTP-1.0.md) · [Usage](docs/USAGE.md) · [Verification](reports/AUDIT.md) · [Security](SECURITY.md) · [Website target](https://uniqueoss.com/ctp)
 
 ## Try it
 
-Build from this checkout with stable Rust and a C compiler.
+[Download the offline playground](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-playground.zip), extract it and open `index.html`. Choose Service logs to see the effect of packing repeated entries. Expand blocks keeps email masks in place. Restore original reveals the address on your device.
+
+To build from this checkout, use stable Rust and a C compiler.
 
 ```sh
 cargo install --locked --path crates/ctp-cli

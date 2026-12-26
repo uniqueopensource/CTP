@@ -1,6 +1,6 @@
 # CTP 0.1.0 verification record
 
-Source qualification on 26 December 2026. Use [GitHub Actions](https://github.com/uniqueopensource/CTP/actions/workflows/release.yml) for hosted checks and release status. Run `scripts/audit.sh` with the [build dependencies](../CONTRIBUTING.md) for local verification. No real provider key, paid model call or customer data is needed.
+Source qualification on 26 December 2026. See the [local check output](checks.txt) and [hosted build](https://github.com/uniqueopensource/CTP/actions/runs/51905304329) for hosted checks and release status. Run `scripts/audit.sh` with the [build dependencies](../CONTRIBUTING.md) for local verification. No real provider key, paid model call or customer data is needed.
 
 | Area | Evidence | Limit |
 | :--- | :--- | :--- |
@@ -11,7 +11,7 @@ Source qualification on 26 December 2026. Use [GitHub Actions](https://github.co
 | Receipt and persistence | Signed verification, tamper rejection, CBOR, encrypted local sessions and exit codes passed | The storage key shares the local user boundary |
 | CLI and wrapper | Local echo tests covered six provider routes, JSON and split SSE | No production provider certification |
 | MCP | Stdio, HTTP header checks and wrapped tool results exercised | No third party client interoperability certification |
-| Rust portability | Linux x64 native and static musl, ARM64 musl under emulation. Windows GNU cross build and C exports checked | Consult hosted jobs for Windows MSVC, macOS and ARM Linux |
+| Rust portability | Seven native builds succeeded. Workspace tests passed on Linux, macOS and Windows. Both architectures built on Linux and macOS | Windows ARM64 is outside the seven release artifacts |
 | Wasm and WASI | Browser bindings and WASI stdin smoke tests passed | Native Tree sitter is replaced by portable line folding on Wasm |
 | Node, Python and C | JS SDK, TypeScript, wheel install and compiled C client passed on Linux | Other runtimes and provider middleware need integration testing |
 | Browser and editor | Local Chromium tests, injected editor mocks and VSIX packaging | No live provider site, store approval or graphical editor certification |

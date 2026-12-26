@@ -1,0 +1,29 @@
+    Finished `release` profile [optimized] target(s) in 23.03s
+    Finished `release` profile [optimized] target(s) in 19.09s
+PASS browser Wasm module and WASI stdin
+PASS offline desktop and mobile, all samples, restoration, clear and no network requests
+    Finished `test` profile [unoptimized] target(s) in 46.02s
+test log_trace_and_preservation ... ok
+test reject_trailing_data_and_wrong_keys ... ok
+test edge_cases ... ok
+test integrity ... ok
+test all_native_grammars_and_focus ... ok
+39 vectors passed
+test vectors ... ok
+test arbitrary_unicode ... ok
+    Finished `dev` profile [unoptimized] target(s) in 18.75s
+    Finished `release` profile [optimized] target(s) in 2m 11s
+PASS CLI, JSON Schema, CBOR, encrypted persistence, audit, signatures and exit codes
+PASS six provider routes, SSE splits, JSON and CBOR negotiation, expansion, masking, restoration and origin checks
+Tokens saved 135 | Secrets masked 1 | Latency 0.771 ms | Receipt verified
+PASS MCP stdio, HTTP metadata checks, tool listing and wrapped server result
+PASS compiled C client
+    Finished `release` profile [optimized] target(s) in 20.80s
+PASS PyO3 wheel installation, round trip and local adapter
+    Finished `release` profile [optimized] target(s) in 0.11s
+    Finished `release` profile [optimized] target(s) in 0.12s
+✔ native SDK binds local sessions and excludes them on the wire (105.566047ms)
+✔ action blocks synthetic email and keeps summary private (93.59468ms)
+✔ editor command handlers with a simulated VS Code window and actual CLI (520.282595ms)
+PASS browser composer, preview, masked insert, counters and clipboard with simulated APIs
+PASS local audit
