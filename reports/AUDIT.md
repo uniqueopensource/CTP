@@ -1,6 +1,6 @@
 # CTP 0.1.0 verification record
 
-Source qualification on 26 December 2026. See the [local check output](checks.txt) and [hosted build](https://github.com/uniqueopensource/CTP/actions/runs/51905304329) for hosted checks and release status. Run `scripts/audit.sh` with the [build dependencies](../CONTRIBUTING.md) for local verification. No real provider key, paid model call or customer data is needed.
+Source qualification on 26 December 2026. The [35 checksums](SHA256SUMS) matched [all downloads](downloads.txt). See the [local check output](checks.txt) and [hosted build](https://github.com/uniqueopensource/CTP/actions/runs/51905304329) for hosted checks and release status. Run `scripts/audit.sh` with the [build dependencies](../CONTRIBUTING.md) for local verification. No real provider key, paid model call or customer data is needed.
 
 | Area | Evidence | Limit |
 | :--- | :--- | :--- |

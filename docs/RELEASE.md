@@ -25,7 +25,7 @@ Every channel runs CI and the native build matrix first. Keep the source commit 
 | Firebase Hosting | Copy dist/web/ctp into the existing site's public directory | Use its existing deployment pipeline, preserving all other routes |
 | C ABI | FFI archive per target includes header and available native libraries | Check ABI and platform signatures |
 
-The formula source reads a generated digest map. Use `python3 scripts/manifests.py artifacts` after staging all target archives to produce the self contained formula and Windows manifests. It refuses to invent checksums for absent binaries. Each CLI archive contains the executable at its root. The musl FFI target produces a static library. The glibc target also supplies a shared library.
+The formula contains verified digests for 0.1.0. Use `python3 scripts/manifests.py artifacts` after staging all target archives to produce the self contained formula and Windows manifests. It refuses to invent checksums for absent binaries. Each CLI archive contains the executable at its root. The musl FFI target produces a static library. The glibc target also supplies a shared library.
 
 ## Local packaging
 
@@ -41,3 +41,7 @@ maturin build --release --locked -m crates/ctp-py/Cargo.toml --out dist
 The standalone firebase.json is for testing a dedicated site. Do not replace the existing UniqueOSS Hosting release with only this directory. The Docker Compose file uses the Linux host network so the service can stay on loopback. The image size goal has not been demonstrated. A compressed binary archive and the unpacked container have different sizes.
 
 The scheduled benchmark is triggered by release publication or manual dispatch. For local regeneration run `target/release/ctp bench --json > reports/bench.json` followed by `python3 scripts/readme.py`. Keep machine, corpus, timer scope, outliers and any failed targets visible.
+
+## Publish from the verified GitHub release
+
+The second workflow, `distribute.yml`, lets a maintainer select one destination after the release. It checks out the tagged commit by SHA, pins the checksum list, downloads exactly the required assets and verifies them. It has the same confirmation phrase as the release workflow. The npm path stages all seven packages for review. A maintainer must approve the staged versions before the MCP publication. Cargo packaging uses the original tagged source. The registry credentials are restricted to the selected step. Revoke temporary grants after the release.

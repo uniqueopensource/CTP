@@ -1,0 +1,134 @@
+name: CTP signed off distribution
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        type: choice
+        description: Destination
+        required: true
+        options: [crates, npm-stage, docker, openvsx, vscode, mcp]
+      confirmation:
+        type: string
+        required: true
+        description: Type PUBLISH CTP 0.1.0
+permissions:
+  contents: read
+concurrency:
+  group: registry-${{ inputs.destination }}
+  cancel-in-progress: false
+jobs:
+  release:
+    if: inputs.confirmation == 'PUBLISH CTP 0.1.0' && github.repository == 'uniqueopensource/CTP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1cc3a0c08491de427b79e3883e05446af0415984
+          persist-credentials: false
+      - name: Verify immutable release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEST: ${{ inputs.destination }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          gh release download v0.1.0 -R uniqueopensource/CTP -p SHA256SUMS
+          echo 'e97097c938528aab2073a7a1d7ab7e9db15495b0277e1e90ca3df42140d6a274  SHA256SUMS' | sha256sum -c -
+          case "$DEST" in
+            npm-stage) pattern='*.tgz'; count=7 ;;
+            docker) pattern='ctp-0.1.0-*-musl.tar.gz'; count=2 ;;
+            openvsx|vscode) pattern='ctp.vsix'; count=1 ;;
+            mcp) pattern='server.json'; count=1 ;;
+            crates) exit 0 ;;
+            *) exit 1 ;;
+          esac
+          gh release download v0.1.0 -R uniqueopensource/CTP -p "$pattern"
+          test "$(sha256sum --ignore-missing -c SHA256SUMS | grep -c ': OK$')" -eq "$count"
+      - if: inputs.destination == 'crates'
+        uses: dtolnay/rust-toolchain@stable
+      - if: inputs.destination == 'crates'
+        name: Publish Rust crates in dependency order
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$CARGO_REGISTRY_TOKEN"
+          for crate in ctp-core ctp-bench ctp-cli; do
+            code=$(curl -sS -o /tmp/metadata -w '%{http_code}' "https://index.crates.io/ct/p-/$crate")
+            if [ "$code" = 200 ]; then
+              cargo package --locked --no-verify -p "$crate"
+              digest=$(sha256sum "target/package/$crate-0.1.0.crate" | cut -d' ' -f1)
+              jq -es --arg digest "$digest" 'any(.[]; .vers == "0.1.0" and .cksum == $digest)' /tmp/metadata
+              continue
+            fi
+            test "$code" = 404
+            cargo publish --locked -p "$crate"
+          done
+      - if: inputs.destination == 'npm-stage' || inputs.destination == 'vscode' || inputs.destination == 'openvsx'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - if: inputs.destination == 'npm-stage'
+        run: npm install --global npm@11.21.3 --ignore-scripts
+      - if: inputs.destination == 'npm-stage'
+        name: Stage packages for manual approval
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$NODE_AUTH_TOKEN"
+          cd "$RUNNER_TEMP/release"
+          for p in uniqueoss-ctp-{darwin,linux,win32}-*.tgz uniqueoss-ctp-wasm-*.tgz uniqueoss-ctp-0.1.0.tgz; do
+            npm stage publish "./$p" --access public --ignore-scripts
+          done
+      - if: inputs.destination == 'docker'
+        name: Publish both verified musl binaries to Docker Hub
+        env:
+          DOCKERHUB_USER: ${{ secrets.DOCKERHUB_USER }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$DOCKERHUB_USER" = uniqueoss
+          test -n "$DOCKERHUB_TOKEN"
+          for arch in x86_64 aarch64; do
+            dest=target/$arch-unknown-linux-musl/release
+            mkdir -p "$dest"
+            tar -xzf "$RUNNER_TEMP/release/ctp-0.1.0-$arch-unknown-linux-musl.tar.gz" -C "$dest" ctp
+          done
+          python3 scripts/oci.py
+          sudo apt-get update -qq
+          sudo apt-get install -y skopeo
+          printf '%s' "$DOCKERHUB_TOKEN" | skopeo login --username "$DOCKERHUB_USER" --password-stdin docker.io
+          skopeo copy --all oci:dist/oci:0.1.0 docker://docker.io/uniqueoss/ctp:0.1.0
+          skopeo inspect --raw docker://docker.io/uniqueoss/ctp:0.1.0 | jq -e '[.manifests[].platform.architecture] | sort == ["amd64","arm64"]'
+      - if: inputs.destination == 'vscode'
+        run: npm ci --ignore-scripts
+      - if: inputs.destination == 'vscode'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: test -n "$VSCE_PAT" && npx --no-install vsce publish --packagePath "$RUNNER_TEMP/release/ctp.vsix"
+      - if: inputs.destination == 'openvsx'
+        run: npm install --ignore-scripts --global ovsx@0.10.6
+      - if: inputs.destination == 'openvsx'
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: test -n "$OVSX_PAT" && ovsx publish "$RUNNER_TEMP/release/ctp.vsix"
+      - if: inputs.destination == 'mcp'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - if: inputs.destination == 'mcp'
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://registry.npmjs.org/@uniqueoss%2Fctp/0.1.0' | jq -e '.mcpName == "io.github.uniqueopensource/ctp"'
+          rel=https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1
+          file=mcp-publisher_linux_amd64.tar.gz
+          for asset in "$file" "$file.sigstore.json"; do curl -fsSL "$rel/$asset" -o "$asset"; done
+          cosign verify-blob --bundle "$file.sigstore.json" --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.1' "$file"
+          tar xzf "$file" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

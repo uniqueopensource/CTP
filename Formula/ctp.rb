@@ -8,7 +8,7 @@ class Ctp < Formula
   target = OS.mac? ? "#{arch}-apple-darwin" : "#{arch}-unknown-linux-musl"
   file = "ctp-#{version}-#{target}.tar.gz"
   url "#{base}/#{file}"
-  hashes = JSON.parse(File.read(File.join(__dir__, "ctp.sha256.json")))
+  hashes = {"ctp-0.1.0-aarch64-apple-darwin.tar.gz" => "58b619c0c18a82d56de9b61cdf564ba5f651783ab59eea93c0cc516a6658afeb", "ctp-0.1.0-aarch64-unknown-linux-gnu.tar.gz" => "4749907e60220bf329af06264db43a0961613e76917d1aab7d794ed5cb6d789a", "ctp-0.1.0-aarch64-unknown-linux-musl.tar.gz" => "c993378edee9ac49b7424919d14b5fc7b1dd6938f423af3d7cdd5490679a7a48", "ctp-0.1.0-x86_64-apple-darwin.tar.gz" => "57414e1b4f10a45cda75d81e19b48a8bf11552284134d61aceb385a32ab97d01", "ctp-0.1.0-x86_64-unknown-linux-gnu.tar.gz" => "318c36cba1ab99a01b4613081fb38df7697310211a60dfeb83220d13bdaf2355", "ctp-0.1.0-x86_64-unknown-linux-musl.tar.gz" => "4134f36cd4f375b565f4a76b57892f89838c287166203bcdc6fea38b5c857d7b"}
   sha256 hashes.fetch(file)
 
   def install
