@@ -1,0 +1,11 @@
+[package]
+name="ctp-bench"
+version.workspace=true
+edition.workspace=true
+license.workspace=true
+repository.workspace=true
+description="Reproducible CTP transform and detector benchmarks"
+[dependencies]
+ctp-core={workspace=true,features=["exact"]}
+serde_json.workspace=true
+flate2="1"

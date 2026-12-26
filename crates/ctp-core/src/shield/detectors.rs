@@ -46,7 +46,12 @@ fn luhn(s: &str) -> bool {
 }
 fn iban(s: &str) -> bool {
     let mut r = 0;
-    for b in s.bytes().skip(4).chain(s.bytes().take(4)) {
+    for b in s
+        .bytes()
+        .skip(4)
+        .chain(s.bytes().take(4))
+        .filter(|b| *b != b' ')
+    {
         r = if b.is_ascii_digit() {
             r * 10 + u32::from(b - b'0')
         } else {
@@ -120,7 +125,10 @@ impl Detectors {
                 "SSN",
                 r"\b[0-9]{3}-[0-9]{2}-[0-9]{4}\b|\b[2-9][0-9]{3} [0-9]{4} [0-9]{4}\b",
             ),
-            ("IBAN", r"\b[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\b"),
+            (
+                "IBAN",
+                r"\b[A-Z]{2}[0-9]{2}(?:[A-Z0-9]{11,30}|(?: [A-Z0-9]{4}){2,7}(?: [A-Z0-9]{1,4})?)\b",
+            ),
             ("CC", r"\b[0-9](?:[ -]?[0-9]){12,18}\b"),
             (
                 "PHONE",

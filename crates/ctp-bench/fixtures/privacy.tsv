@@ -1,0 +1,51 @@
+1	dev@example.test
+1	192.0.2.4
+1	2001:db8::1
+1	123-45-6789
+1	4111111111111111
+1	+1 202 555 0142
+1	GB82WEST12345698765432
+1	eyJhbGciOiJub25lIn0.eyJpZCI6MTIzNH0.abcdefgh
+1	postgres://alice:example@db.local/dev
+1	http://intranet.local/home
+1	sk-Example1234567890Synthetic
+1	sk-ant-Example1234567890Synthetic
+1	ghp_Example1234567890Synthetic
+1	github_pat_Example1234567890Synthetic
+1	xoxb-Example1234567890Synthetic
+1	hf_Example1234567890Synthetic
+1	sk_live_Example1234567890Synthetic
+1	npm_Example1234567890Synthetic
+1	pypi-Example1234567890Synthetic
+1	SG.Example1234567890Synthetic
+1	AIzaExample1234567890Synthetic
+1	-----BEGIN PRIVATE KEY-----fakeDATA-----END PRIVATE KEY-----
+1	+919876543210
+1	AKIAEXAMPLE123456789
+1	mongodb://test:example@localhost/db
+1	ssh-ed25519 AAAAExampleOnly000000
+1	GB82 WEST 1234 5698 7654 32
+1	alice+demo@example.test
+1	redis://:example@localhost:6379
+1	aws_secret_access_key = fakeExampleOnly123
+1	202-555-0199
+0	550e8400-e29b-41d4-a716-446655440000
+0	2b16f09d42aa59a801f4234fa9b8faf56f7cef97
+0	user@example
+0	docs.example.org
+0	4111111111111112
+0	value 42
+0	hello 🌍
+0	https://example.com/demo
+0	2026-12-26
+0	public const LIMIT: u32 = 42
+0	256.256.256.256
+0	README
+0	alpha beta
+0	version 0.1.0
+0	localhost
+0	data:image/png;base64,Ab1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9QAb1xyz9Q
+0	1234
+0	cargo test
+0	@ref:12345678
+0	[[EMAIL_1]]
