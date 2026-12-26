@@ -82,7 +82,15 @@ with tempfile.TemporaryDirectory() as tmp:
         with post(url+'/v1/chat/completions',dict(messages=[{'role':'user','content':email}],stream=True)) as res:
             assert ''.join(json.loads(l[6:])['choices'][0]['delta']['content'] for l in res if l.startswith(b'data: {'))=='Hi 😀 '+email+'!'
         assert len(received)==7 and all(email.encode() not in b and b'[[EMAIL_1]]' in b for b in received)
-        for path in ['/ctp/health','/ctp/stats']:assert client.open(url+path).status==200
+        for media in ['application/ctp+json','application/ctp+cbor']:
+            r=client.open(Request(url+'/ctp/transform',data=src+raw,headers={'Accept-Encoding':'ctp','Accept':media}))
+            assert r.headers['Content-Encoding']=='ctp' and r.headers['Content-Type']==media
+            body=r.read();assert email.encode() not in body
+            if media.endswith('json'):
+                e=json.loads(body);validator().validate(e)
+                pointer=e['pointers'][0]
+                assert json.load(post(url+'/ctp/expand',pointer))['payload'].startswith("INFO hello")
+        for path in ['/ctp/health' ,'/ctp/stats']:assert client.open(url+path).status==200
         try:post(url+'/v1/messages',{},dict(Origin='https://example.test'));raise AssertionError()
         except HTTPError as exc:assert exc.code==403
         print('PASS six provider routes, SSE splits, request masking, response restoration and origin checks')

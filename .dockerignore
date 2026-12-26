@@ -1,0 +1,6 @@
+*
+!crates/
+!crates/**
+!Cargo.toml
+!Cargo.lock
+!LICENSE-*

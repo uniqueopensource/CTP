@@ -13,3 +13,6 @@ __pycache__/
 *.tgz
 .env
 *.ndjson
+/artifacts/
+*.pyc
+*.temp

@@ -27,6 +27,15 @@ fn vectors() {
             continue;
         }
         let y = r.unwrap();
+        if let Some(key) = v["public_key"].as_str() {
+            let mut pk = [0; 32];
+            hex::decode_to_slice(key, &mut pk).unwrap();
+            let receipt: Receipt = serde_json::from_value(v["signed_receipt"].clone()).unwrap();
+            assert_eq!(
+                receipt.verify(Some(&pk), Some(x), Some(&y.payload)).is_ok(),
+                v["valid"].as_bool().unwrap()
+            );
+        }
         if let Some(s) = v["expected"].as_str() {
             assert_eq!(s, y.payload, "{p:?}")
         }
@@ -51,7 +60,7 @@ fn vectors() {
         assert_eq!(st.restore(&y, 1).unwrap(), x);
     }
     println!("{n} vectors passed");
-    assert!(n >= 35)
+    assert!(n >= 39)
 }
 #[test]
 fn integrity() {

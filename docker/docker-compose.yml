@@ -1,0 +1,14 @@
+services:
+  ctp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ghcr.io/uniqueopensource/ctp:0.1.0
+    network_mode: host
+    read_only: true
+    tmpfs:
+      - /state:uid=65532,gid=65532,mode=0700
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    command: ["proxy", "--port", "7700"]

@@ -22,7 +22,7 @@ pub fn summarize(s: &str) -> String {
     let mut dict = BTreeMap::new();
     let mut out = format!("{} rows\n{}\n", lines.len() - 1, lines[0].trim());
     for (i, (key, _)) in counts.iter().filter(|(_, n)| **n > 4).take(8).enumerate() {
-        let tag = format!("$ {}", i);
+        let tag = format!("${}", i);
         out.push_str(&format!("{tag}={key}\n"));
         dict.insert(*key, tag);
     }

@@ -63,7 +63,15 @@ impl Envelope {
     pub fn check(&self) -> Result<()> {
         let r = &self.receipt;
         let s = &self.stats;
+        let pct = (100_i128 * (s.est_tokens_in as i128 - s.est_tokens_out as i128))
+            .checked_div(s.est_tokens_in as i128)
+            .unwrap_or_default();
         if self.ctp_version != "1.0"
+            || s.input_bytes > MAX
+            || s.output_bytes > MAX
+            || s.est_tokens_in != s.input_bytes.div_ceil(4)
+            || s.est_tokens_out != s.output_bytes.div_ceil(4)
+            || s.savings_pct as i128 != pct
             || r.mode != self.mode
             || r.masked_count != s.masked_count
             || r.input_bytes != s.input_bytes

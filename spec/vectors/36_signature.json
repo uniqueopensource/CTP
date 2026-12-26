@@ -1,0 +1,22 @@
+{
+  "mode": "passthrough",
+  "input": "abc",
+  "expected": "abc",
+  "signed_receipt": {
+    "hash_in": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "hash_out": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "policy_id": "default.1",
+    "policy_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timestamp_rfc3339": "1970-01-01T00:00:01Z",
+    "mode": "passthrough",
+    "input_bytes": 3,
+    "output_bytes": 3,
+    "est_tokens_in": 1,
+    "est_tokens_out": 1,
+    "masked_count": 0,
+    "pointers_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "signature_ed25519": "b0bed6e0067dcc2bd5170fe1e7579d85e35bb09d9dc73988c6d9710a33aaad9b08865c49cda56e3ce516db1d6103b618956997905db3012b97c7c67fa0318002"
+  },
+  "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+  "valid": true
+}

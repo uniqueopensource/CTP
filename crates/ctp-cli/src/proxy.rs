@@ -70,6 +70,7 @@ fn app(cfg: Arc<Config>, mcp: bool, allow: bool, summary: Arc<Mutex<Summary>>) -
                 }),
             )
             .route("/ctp/expand", post(expand))
+            .route("/ctp/transform", post(transport))
             .fallback(post(forward))
     };
     Ok(router
@@ -110,6 +111,83 @@ async fn rpc(Shared(a): Shared<App>, h: HeaderMap, Json(q): Json<Value>) -> Resp
         },
         Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
     }
+}
+fn remember(a: &App, st: &State, e: &Envelope) -> Res<()> {
+    if e.pointers.is_empty() {
+        return Ok(());
+    }
+    let mut blocks = a.blocks.lock().map_err(|_| Error::Missing)?;
+    let t = now();
+    blocks.retain(|_, (end, _)| *end > t);
+    let mut used: usize = blocks.values().map(|(_, s)| s.len()).sum();
+    for p in &e.pointers {
+        let val = st.store.get(&p.digest)?;
+        if blocks.len() >= 1024 || used + val.len() > 64 * 1024 * 1024 {
+            return Err(Error::Limit.into());
+        }
+        if !blocks.contains_key(&p.digest) {
+            used += val.len()
+        }
+        blocks.insert(p.digest.clone(), (st.vault.expires_at, val.into()));
+    }
+    Ok(())
+}
+async fn transport(Shared(a): Shared<App>, h: HeaderMap, b: Bytes) -> Response {
+    if !local(&h) {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    let header = |k: &str| h.get(k).and_then(|v| v.to_str().ok()).unwrap_or("");
+    if !matches!(header("content-encoding"), "" | "identity") {
+        return StatusCode::UNSUPPORTED_MEDIA_TYPE.into_response();
+    }
+    let wants = header("accept-encoding")
+        .split(',')
+        .any(|x| x.trim().eq_ignore_ascii_case("ctp"));
+    if !wants {
+        return StatusCode::NOT_ACCEPTABLE.into_response();
+    }
+    let binary = header("accept").contains("application/ctp+cbor");
+    let run = || -> Res<Response> {
+        let start = Instant::now();
+        let mut state = a.cfg.engine.state(now());
+        let mut e =
+            a.cfg
+                .engine
+                .transform(std::str::from_utf8(&b)?, Mode::Pipe, &mut state, now())?;
+        a.cfg.finish(&mut e, start)?;
+        remember(&a, &state, &e)?;
+        let s = &e.stats;
+        Ok(Response::builder()
+            .header("content-encoding", "ctp")
+            .header("vary", "Accept-Encoding, Accept")
+            .header(
+                "content-type",
+                if binary {
+                    "application/ctp+cbor"
+                } else {
+                    "application/ctp+json"
+                },
+            )
+            .header("cache-control", "no-store")
+            .header("x-ctp-version", "1.0")
+            .header("x-ctp-mode", "pack+shield")
+            .header(
+                "x-ctp-receipt",
+                URL_SAFE_NO_PAD.encode(serde_json::to_vec(&e.receipt)?),
+            )
+            .header(
+                "x-ctp-stats",
+                format!(
+                    "in={};out={};masked={};ms={:.3}",
+                    s.input_bytes,
+                    s.output_bytes,
+                    s.masked_count,
+                    s.latency_us as f64 / 1000.
+                ),
+            )
+            .body(Body::from(e.encode(binary)?))?)
+    };
+    run().unwrap_or_else(|_| StatusCode::UNPROCESSABLE_ENTITY.into_response())
 }
 async fn expand(Shared(a): Shared<App>, h: HeaderMap, Json(q): Json<Value>) -> Response {
     if !local(&h) {
@@ -161,19 +239,7 @@ fn outgoing(a: &App, st: &mut State, v: &mut Value, key: &str, masks: &mut usize
             };
             let e = a.cfg.engine.transform(s, mode, st, now())?;
             *masks += e.stats.masked_count;
-            if !e.pointers.is_empty() {
-                let mut blocks = a.blocks.lock().map_err(|_| Error::Missing)?;
-                blocks.retain(|_, (end, _)| *end > now());
-                for p in e.pointers {
-                    if blocks.len() >= 256 {
-                        blocks.clear()
-                    }
-                    blocks.insert(
-                        p.digest.clone(),
-                        (st.vault.expires_at, st.store.get(&p.digest)?.to_owned()),
-                    );
-                }
-            }
+            remember(a, st, &e)?;
             *s = e.payload
         }
         Value::Array(arr) => {
@@ -327,6 +393,9 @@ async fn forward(Shared(a): Shared<App>, h: HeaderMap, uri: Uri, b: Bytes) -> Re
 }
 async fn process(a: App, h: HeaderMap, uri: Uri, b: Bytes) -> Res<Response> {
     let url = upstream(uri.path())?;
+    if uri.scheme().is_some() || uri.authority().is_some() {
+        return Err(Error::Policy.into());
+    }
     let start = Instant::now();
     let x = std::str::from_utf8(&b).map_err(|_| Error::Wire)?;
     let mut data: Value = serde_json::from_str(x).map_err(|_| Error::Wire)?;

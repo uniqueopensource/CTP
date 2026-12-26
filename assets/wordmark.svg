@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 128" role="img" aria-label="CTP">
+ <rect width="370" height="128" fill="white"/>
+ <path d="M90 39H37q-2 0-2 2v46q0 2 2 2h53v11q0 3-3 3H34a13 13 0 0 1-13-13V38a13 13 0 0 1 13-13h53q3 0 3 3zM45 58h45V47l18 17-18 17V70H45z"/>
+ <path fill="none" stroke="black" stroke-width="14" d="M192 47q-6-16-23-16-27 0-27 33t27 33q17 0 23-16M207 32h65m-32 0v72m54 0V32h26q21 0 21 19t-21 19h-26"/>
+</svg>

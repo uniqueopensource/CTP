@@ -38,11 +38,14 @@ impl<S: Store> View<'_, S> {
         let digest = self.store.put(part)?;
         let id = digest[..8].to_string();
         let n = part.lines().count();
-        let marker = if code {
+        let mut marker = if code {
             format!("/* @ref:{id} ({n} lines) */")
         } else {
             format!("[... {n} lines omitted | expand: @ref:{id} ...]")
         };
+        if part.ends_with('\n') {
+            marker.push('\n')
+        }
         if marker.len() + preview.len() >= part.len() {
             return Ok(());
         }

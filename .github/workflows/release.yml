@@ -1,0 +1,195 @@
+name: CTP release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Allow external release
+        default: false
+      confirm:
+        description: Type PUBLISH CTP 0.1.0 to release the selected channel
+        type: string
+        required: false
+      channel:
+        type: choice
+        description: Channel to publish after verification
+        options: [artifacts, github, crates, npm, python, containers, editors, mcp]
+        default: artifacts
+permissions:
+  contents: read
+concurrency:
+  group: ctp-release
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+  native:
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, target: x86_64-unknown-linux-gnu}
+          - {os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu}
+          - {os: ubuntu-latest, target: x86_64-unknown-linux-musl}
+          - {os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl}
+          - {os: macos-15-intel, target: x86_64-apple-darwin}
+          - {os: macos-latest, target: aarch64-apple-darwin}
+          - {os: windows-latest, target: x86_64-pc-windows-msvc}
+    runs-on: ${{ matrix.os }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - if: contains(matrix.target, 'musl')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+          echo "CARGO_TARGET_$(echo "$TARGET" | tr '[:lower:]-' '[:upper:]_')_LINKER=musl-gcc" >> "$GITHUB_ENV"
+          echo "CC_$(echo "$TARGET" | tr - _)=musl-gcc" >> "$GITHUB_ENV"
+      - shell: bash
+        run: |
+          cargo build --locked --release --target "$TARGET" -p ctp-cli -p ctp-ffi
+          "target/$TARGET/release/ctp" --version
+          python scripts/archive.py "$TARGET"
+      - if: "!contains(matrix.target, 'musl')"
+        shell: bash
+        run: |
+          python -m pip install maturin
+          maturin build --release --locked --target "$TARGET" -m crates/ctp-py/Cargo.toml --out artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.target }}
+          path: artifacts/
+  stage:
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-*
+          path: artifacts
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: clients
+          path: dist
+      - run: |
+          set -euo pipefail
+          cp dist/*.tgz dist/*.vsix dist/*.zip dist/*.wasm server.json artifacts/
+          for p in artifacts/npm-*; do
+            if test -f "$p/ctp"; then chmod +x "$p/ctp"; fi
+            npm pack "./$p" --pack-destination artifacts
+          done
+          python scripts/manifests.py
+          cd artifacts
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: artifacts/*
+  publish:
+    needs: stage
+    if: inputs.publish && inputs.confirm == 'PUBLISH CTP 0.1.0' && inputs.channel != 'artifacts' && github.ref == 'refs/heads/main' && github.repository == 'uniqueopensource/CTP'
+    environment: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: artifacts
+      - run: cd artifacts && sha256sum -c SHA256SUMS
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+      - if: inputs.channel == 'github'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd artifacts
+          gh release create v0.1.0 --repo uniqueopensource/CTP --target "$GITHUB_SHA" --title 'CTP 0.1.0' --generate-notes ./*.tar.gz ./*.zip ./*.vsix ./*.tgz ./*.whl ./*.wasm server.json SHA256SUMS
+      - if: inputs.channel == 'crates'
+        uses: dtolnay/rust-toolchain@stable
+      - if: inputs.channel == 'crates'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          test -n "$CARGO_REGISTRY_TOKEN"
+          for crate in ctp-core ctp-bench ctp-cli; do cargo publish --locked -p "$crate"; done
+      - if: inputs.channel == 'npm'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test -n "$NODE_AUTH_TOKEN"
+          for tar in artifacts/uniqueoss-ctp-{linux,darwin,win32}-*.tgz artifacts/uniqueoss-ctp-wasm-0.1.0.tgz artifacts/uniqueoss-ctp-0.1.0.tgz; do
+            npm publish "./$tar" --access public --provenance
+          done
+      - if: inputs.channel == 'python'
+        run: mkdir wheels && cp artifacts/*.whl wheels/
+      - if: inputs.channel == 'python'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: wheels/
+      - if: inputs.channel == 'editors'
+        run: npm ci
+      - if: inputs.channel == 'editors'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          test -n "$VSCE_PAT" && test -n "$OVSX_PAT" || exit 1
+          npx --no-install vsce publish --packagePath artifacts/ctp.vsix
+          npx --yes ovsx@0.10.6 publish artifacts/ctp.vsix
+      - if: inputs.channel == 'containers'
+        uses: docker/setup-qemu-action@v3
+      - if: inputs.channel == 'containers'
+        uses: docker/setup-buildx-action@v3
+      - if: inputs.channel == 'containers'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - if: inputs.channel == 'containers'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - if: inputs.channel == 'containers'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          tags: ghcr.io/uniqueopensource/ctp:0.1.0,uniqueoss/ctp:0.1.0
+          push: true
+      - if: inputs.channel == 'mcp'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - if: inputs.channel == 'mcp'
+        run: |
+          set -euo pipefail
+          rel=https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1
+          file=mcp-publisher_linux_amd64.tar.gz
+          for asset in "$file" "$file.sigstore.json"; do curl --fail --silent --show-error --location "$rel/$asset" -o "$asset"; done
+          cosign verify-blob --bundle "$file.sigstore.json" --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.1' "$file"
+          tar xzf "$file" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

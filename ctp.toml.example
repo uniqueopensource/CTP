@@ -1,0 +1,21 @@
+id = "default.1"
+fail_closed = true
+
+[pack]
+min_bytes = 256
+max_tokens = 0
+content_type = "auto"
+preserve = []
+globs = []
+focus = []
+
+[shield]
+disabled = []
+allow_domains = []
+custom = []
+entropy = 4.5
+ttl_secs = 1800
+
+[receipt]
+signing_key = ""
+audit = ""
