@@ -1,0 +1,34 @@
+name: CTP context check
+description: Pack text, report privacy findings or validate signed CTP receipts
+author: UniqueOSS
+branding:
+  icon: check-circle
+  color: gray-dark
+inputs:
+  mode:
+    description: pack, shield, scan, verify-receipt or bench
+    default: scan
+  path:
+    description: Relative file to process. Empty scans tracked text files or finds receipt artifacts
+    default: ''
+  public-key:
+    description: Trusted Ed25519 public key file for signed receipts
+    default: ''
+  fail-on-secret:
+    description: Fail if the detector reports a match
+    default: 'true'
+  comment:
+    description: Post a summary on the current pull request
+    default: 'false'
+  token:
+    description: GitHub token for optional PR comments
+    default: ''
+  binary:
+    description: Optional absolute path to a trusted ctp executable
+    default: ''
+outputs:
+  directory:
+    description: Local result directory on the runner
+runs:
+  using: node20
+  main: index.cjs

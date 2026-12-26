@@ -1,0 +1,19 @@
+{
+ "name":"ctp","displayName":"CTP","publisher":"uniqueoss","version":"0.1.0",
+ "license":"MIT OR Apache-2.0","repository":"https://github.com/uniqueopensource/CTP",
+ "description":"Pack or mask local context before copying it into AI tools.",
+ "engines":{"vscode":"^1.96.0"},"categories":["Other"],"main":"./extension.cjs","icon":"icon.png",
+ "capabilities":{"untrustedWorkspaces":{"supported":false}},
+ "contributes":{
+ "commands":[
+ {"command":"ctp.pack","title":"CTP: Pack Selection or File"},
+ {"command":"ctp.shield","title":"CTP: Shield Selection or File"},
+ {"command":"ctp.copy","title":"Copy for AI (CTP)"},
+ {"command":"ctp.unpack","title":"CTP: Unpack Reference"},
+ {"command":"ctp.diff","title":"CTP: Diff Savings"},
+ {"command":"ctp.start","title":"CTP: Start Local Proxy"},
+ {"command":"ctp.stop","title":"CTP: Stop Local Proxy"}],
+ "menus":{"editor/context":[{"command":"ctp.copy","group":"clipboard@10"}]},
+ "configuration":{"title":"CTP","properties":{"ctp.binary":{"type":"string","default":"ctp","scope":"machine","description":"Path to the trusted CTP executable."}}}
+ }
+}

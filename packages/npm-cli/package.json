@@ -1,0 +1,9 @@
+{
+ "name":"@uniqueoss/ctp","version":"0.1.0","license":"MIT OR Apache-2.0","type":"module",
+ "description":"CTP native CLI and local JavaScript SDK",
+ "repository":"github:uniqueopensource/CTP","mcpName":"io.github.uniqueopensource/ctp",
+ "bin":{"ctp":"./bin.mjs"},"main":"./index.mjs","types":"./index.d.ts",
+ "exports":{".":{"types":"./index.d.ts","default":"./index.mjs"},"./wasm":"./wasm.mjs"},
+ "engines":{"node":">=20"},"dependencies":{"@uniqueoss/ctp-wasm":"0.1.0"},
+ "optionalDependencies":{"@uniqueoss/ctp-linux-x64":"0.1.0","@uniqueoss/ctp-linux-arm64":"0.1.0","@uniqueoss/ctp-darwin-x64":"0.1.0","@uniqueoss/ctp-darwin-arm64":"0.1.0","@uniqueoss/ctp-win32-x64":"0.1.0"}
+}

@@ -1,0 +1,3 @@
+# CTP context check
+
+Use the action from uniqueopensource/CTP/packages/github-action at a reviewed commit. Pin the executable with the binary input for offline use. The default npx resolver requires the published npm package. Set mode to scan, pack, shield, bench or verify-receipt. Pack includes masking. For receipt discovery leave path empty, check out the files and pass a trusted public-key path from outside the pull request. The optional comment requires pull request write permission and a token. Use read only permissions for untrusted pull requests. The directory output is private to the runner and contains any generated envelopes. Upload only reviewed output files.

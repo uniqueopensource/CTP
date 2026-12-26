@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CTP · Context playground</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M25 10V5H5v22h20v-5M11 16h18m-6-6 6 6-6 6"/></svg>CTP</strong><span>Context Transport Protocol</span><a href="./CTP-1.0.md">Specification ↗</a><a href="https://github.com/uniqueopensource/CTP" rel="noreferrer">GitHub ↗</a></nav></header>
+<main>
+<section class="intro"><div><p class="overline">UNIQUEOSS &nbsp; / &nbsp; PLAYGROUND</p><h1>Prepare context for AI.</h1><p>Reduce repeated text and mask sensitive values before you share.</p></div>
+<small><i></i> On this device</small></section>
+<section class="bench">
+<div class="tools">
+<div class="segments" aria-label="Mode"><button data-mode="pack+shield" aria-pressed="true">Pack + Shield</button><button data-mode="pack">Pack</button><button data-mode="shield">Shield</button></div>
+<label>Example <select id="sample"><option value="logs">Service logs</option><option value="json">API response</option><option value="code">Source code</option><option value="table">SQL rows</option><option value="html">HTML</option><option value="privacy">Private text</option></select></label>
+</div>
+<div id="notice" role="status" hidden></div>
+<div class="panes">
+<section><div class="bar"><b>Original</b><span id="in"></span><button id="load">Open file</button><input type="file" id="file" hidden><button id="clear">Clear</button></div>
+<textarea aria-label="Original context" spellcheck="false" id="input" placeholder="Paste text or drop a file here"></textarea></section>
+<section><div class="bar"><b id="view">Transformed</b><span id="out"></span><button id="copy">Copy</button></div>
+<pre aria-label="Transformed context" id="output" tabindex="0"></pre></section></div>
+<div class="results" aria-live="polite">
+<div class="metric"><b id="saved"></b><span>estimated savings</span><meter min="0" max="100" value="0" aria-label="Token savings"></meter></div>
+<div class="metric"><b id="masked"></b><span>values masked</span></div>
+<div class="metric"><b id="latency"></b><span>local processing</span></div>
+<div class="actions"><button id="expand">Expand blocks</button><button id="restore">Restore original</button></div>
+</div></section>
+<p class="note">Estimates use four bytes per token. Expanding a block keeps masks in place. Restoring reveals the original on this device.</p>
+<details><summary>Receipt <span id="hash"></span></summary><pre id="receipt"></pre><button id="download">Save receipt</button></details>
+<details><summary>Run locally with the CLI</summary><pre id="cli"></pre><button id="commands">Save commands</button></details>
+<footer><span>CTP 1.0 · Local WebAssembly</span><span>Reloading clears this page’s session.</span></footer>
+</main>
+<script src="./app.js" defer></script></body></html>

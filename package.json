@@ -1,0 +1,13 @@
+{
+ "name":"ctp-workspace","private":true,"version":"0.1.0","type":"module",
+ "scripts":{
+   "build":"node scripts/build.mjs",
+   "check":"tsc --noEmit",
+   "test":"npm run check && npm run build && node --test scripts/sdk.test.mjs && node scripts/wasm.mjs",
+   "package":"node scripts/package.mjs"
+ },
+ "devDependencies":{
+   "typescript":"5.9.3","esbuild":"0.25.12","@types/node":"22.18.6","@types/vscode":"1.96.0","@types/chrome":"0.0.320",
+   "fflate":"0.8.2","@resvg/resvg-js":"2.6.2"
+ }
+}
