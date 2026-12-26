@@ -6,13 +6,21 @@ Send a smaller view of a file to a model, keep its original values on your devic
 
 **0.1.0 · Protocol 1.0 · MIT OR Apache-2.0**
 
-[Download CTP](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) · [Read the illustrated guide](docs/CTPguide.pdf) · [Watch the 38 second demo](https://github.com/uniqueopensource/CTP/raw/refs/heads/main/docs/CTPdemo.mp4)
+[Try CTP in your browser](https://uniqueopensource.github.io/CTP/) · [Watch the 38 second demo](https://uniqueopensource.github.io/CTP/demo.html) · [Read the illustrated guide](https://uniqueopensource.github.io/CTP/CTPguide.pdf) · [Download CTP](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0)
 
-[Specification](spec/CTP-1.0.md) · [Usage](docs/USAGE.md) · [Verification](reports/AUDIT.md) · [Security](SECURITY.md) · [Website target](https://uniqueoss.com/ctp)
+[Specification](spec/CTP-1.0.md) · [Usage](docs/USAGE.md) · [Verification](reports/AUDIT.md) · [Release status](reports/CHANNELS.md) · [Security](SECURITY.md) · [UniqueOSS docs](https://uniqueoss.com/docs/ctp)
 
 ## Try it
 
-[Download the offline playground](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-playground.zip), extract it and open `index.html`. Choose Service logs to see the effect of packing repeated entries. Expand blocks keeps email masks in place. Restore original reveals the address on your device.
+With Node and npm installed, run this example using a fictional address.
+
+```sh
+printf 'Email dev@example.test\n' | npx --yes @uniqueoss/ctp@0.1.0 pipe --no-store
+```
+
+The output is `Email [[EMAIL_1]]`. The `--no-store` option skips local recovery. For a reversible example with a signed receipt, follow the [file walkthrough](docs/USAGE.md#start-with-a-file).
+
+Prefer a visual example? [Open the playground](https://uniqueopensource.github.io/CTP/) or [download the offline playground](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-playground.zip), extract it and open `index.html`. Choose Service logs to see the effect of packing repeated entries. Expand blocks keeps email masks in place. Restore original reveals the address on your device.
 
 To build from this checkout, use stable Rust and a C compiler.
 
@@ -79,9 +87,9 @@ Savings measure the immediate prompt. Some views retain only a sample and a refe
 | Terminal | `ctp doctor`, `ctp init` and [command guide](docs/USAGE.md) |
 | Model API | `ctp proxy --port 7700` for local JSON and SSE processing |
 | MCP | `ctp mcp` for stdio, `ctp mcp --port 7710` for HTTP, `ctp mcp-wrap -- command` for another server |
-| VS Code, Cursor, Windsurf | Install the VSIX and set `ctp.binary` to a trusted local executable |
-| Chrome, Edge, Firefox | Open the local composer before entering sensitive text. Test your site's current input behavior |
-| Playground | Open the built `dist/web/ctp/index.html` locally. The Wasm module is bundled |
+| VS Code, Cursor, Windsurf | Install from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=uniqueoss.ctp) or [Open VSX](https://open-vsx.org/extension/uniqueoss/ctp) and set `ctp.binary` to a trusted local executable |
+| Chrome, Edge, Firefox | Open the local composer before entering sensitive text. [Review privacy and clipboard behavior](https://uniqueopensource.github.io/CTP/privacy.html) |
+| Playground | [Try the Wasm app](https://uniqueopensource.github.io/CTP/) or open the downloaded `index.html` locally |
 | Node, Python, C, Wasm | [SDK examples](docs/USAGE.md#sdk-examples) and [C header](crates/ctp-ffi/ctp.h) |
 | CI | [Action inputs and permissions](packages/github-action/README.md) |
 
@@ -89,16 +97,17 @@ Savings measure the immediate prompt. Some views retain only a sample and a refe
 
 Use the [GitHub release](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) for native executables, the VSIX, browser packages, SDK archives and FFI. [All 35 asset checksums](reports/SHA256SUMS) were verified after download. [Linux integration results](reports/verified-linux.txt) cover the published musl executable.
 
-The [Rust CLI](https://crates.io/crates/ctp-cli/0.1.0), [core](https://crates.io/crates/ctp-core/0.1.0) and [benchmark](https://crates.io/crates/ctp-bench/0.1.0) are available on crates.io. Docker Hub carries the tagged Linux image. The other stores have separate approval processes. Check the [release guide](docs/RELEASE.md) before using a registry name.
+The [release checklist](reports/CHANNELS.md) links to the published packages and distinguishes store listings from downloadable archives. The WinGet manifest is [under review](https://github.com/microsoft/winget-pkgs/pull/517866). Windows users can download the x64 ZIP directly.
 
-| Channel | Command after release |
+| Channel | Command |
 | :--- | :--- |
-| GitHub archive | `curl -fLO https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-0.1.0-x86_64-unknown-linux-musl.tar.gz` |
-| Homebrew | `brew tap uniqueopensource/ctp https://github.com/uniqueopensource/CTP && brew install uniqueopensource/ctp/ctp` |
-| Scoop | `scoop install https://raw.githubusercontent.com/uniqueopensource/CTP/main/distribution/ctp.json` |\n| WinGet after listing | `winget install --exact UniqueOSS.CTP` |
-| Node | `npx @uniqueoss/ctp@0.1.0 doctor` |
-| Python | `uvx ctp-protocol@0.1.0 pipe` |
-| Cargo | `cargo install --locked ctp-cli --version 0.1.0` |
-| Docker | `docker run --rm -i uniqueoss/ctp:0.1.0 pipe --no-store` |
+| Linux x64 | `curl -fLO https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-0.1.0-x86_64-unknown-linux-musl.tar.gz` |
+| Homebrew | `brew tap uniqueopensource/ctp https://github.com/uniqueopensource/homebrewctp.git && brew install uniqueopensource/ctp/ctp` |
+| Scoop | `scoop bucket add ctp https://github.com/uniqueopensource/scoopctp.git` then `scoop install ctp/ctp` |
+| [npm](https://www.npmjs.com/package/@uniqueoss/ctp) | `npx @uniqueoss/ctp@0.1.0 doctor` |
+| [Python](https://pypi.org/project/ctp-protocol/0.1.0/) | `uvx ctp-protocol@0.1.0 pipe` |
+| [Cargo](https://crates.io/crates/ctp-cli/0.1.0) | `cargo install --locked ctp-cli --version 0.1.0` |
+| [Docker Hub](https://hub.docker.com/r/uniqueoss/ctp) | `docker run --rm -i uniqueoss/ctp:0.1.0 pipe --no-store` |
+| [GHCR](https://github.com/orgs/uniqueopensource/packages/container/package/ctp) | `docker run --rm -i ghcr.io/uniqueopensource/ctp:0.1.0 pipe --no-store` |
 
 Check archive hashes against the release checklist before extracting. See [release procedures](docs/RELEASE.md), [contributing](CONTRIBUTING.md) and both [MIT](LICENSE-MIT) and [Apache](LICENSE-APACHE) license texts.

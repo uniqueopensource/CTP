@@ -1,0 +1,49 @@
+# Where to get CTP 0.1.0
+
+Checked on 26 December 2026. [Try the playground](https://uniqueopensource.github.io/CTP/) · [Watch the short demo](https://uniqueopensource.github.io/CTP/demo.html) · [Follow the guide](https://uniqueopensource.github.io/CTP/CTPguide.pdf)
+
+The [release](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) uses [commit 1cc3a0c](https://github.com/uniqueopensource/CTP/commit/1cc3a0c08491de427b79e3883e05446af0415984). The [build](https://github.com/uniqueopensource/CTP/actions/runs/51905304329) and [download checks](downloads.txt) cover all 35 files in [SHA256SUMS](SHA256SUMS). The links below identify the versions checked. A downloadable archive, an accepted store listing and a test on a specific device are separate checks.
+
+## Published software
+
+| Channel | Evidence for this version |
+| :--- | :--- |
+| [GitHub Releases](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) | Seven CLI archives. Linux x64 and ARM64 with musl or glibc, macOS x64 and ARM64, Windows x64. [Linux musl run](verified-linux.txt) |
+| [Rust CLI](https://crates.io/crates/ctp-cli/0.1.0), [core](https://crates.io/crates/ctp-core/0.1.0), [bench](https://crates.io/crates/ctp-bench/0.1.0) | All three published on [crates.io](https://github.com/uniqueopensource/CTP/actions/runs/51906605055). CLI installed from the registry and exercised on Linux |
+| [npm CLI and SDK](https://www.npmjs.com/package/@uniqueoss/ctp) | Version 0.1.0 and five native packages. [Linux x64 integration output](npm-integration.txt) covers JSON, CBOR, signed receipts, six local API routes and MCP |
+| [npm Wasm](https://www.npmjs.com/package/@uniqueoss/ctp-wasm) | All 39 [vectors](../spec/vectors) passed with the published Wasm package. [Results](webchecks.txt) |
+| [WASI](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-wasi.wasm) | Download checksum matched and the stdin test passed under Node |
+| [PyPI](https://pypi.org/project/ctp-protocol/0.1.0/) | [Five wheels](https://github.com/uniqueopensource/CTP/actions/runs/51905664897). The Linux x64 package passed local round trip and adapter checks |
+| [C interface](../crates/ctp-ffi/ctp.h) | Seven FFI archives in the release. A compiled Linux C client passed. Direct bindings in Go, Swift, C# and Kotlin were not tested |
+| [Docker Hub](https://hub.docker.com/r/uniqueoss/ctp) | [Image build](https://github.com/uniqueopensource/CTP/actions/runs/51906892138) for Linux amd64 and arm64, `uniqueoss/ctp:0.1.0` |
+| [GitHub Container Registry](https://github.com/orgs/uniqueopensource/packages/container/package/ctp) | Public `ghcr.io/uniqueopensource/ctp:0.1.0` for both Linux architectures. The unpacked layers exceed 15 MB |
+| [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.uniqueopensource%2Fctp/versions/0.1.0) | Active entry for `io.github.uniqueopensource/ctp`. The npm CLI listed six tools over stdio |
+| [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=uniqueoss.ctp) | Public 0.1.0 listing. Install the CLI separately. [Editor checks](webchecks.txt) use a simulated editor |
+| [Open VSX](https://open-vsx.org/extension/uniqueoss/ctp) | Public 0.1.0 listing. The downloaded VSIX matched the GitHub release digest |
+| [Homebrew tap](https://github.com/uniqueopensource/homebrewctp) | Public formula in the project tap. Archive digests checked. Native installation on macOS remains untested |
+| [Scoop bucket](https://github.com/uniqueopensource/scoopctp) | Public Windows manifest in the project bucket. ZIP digest checked. Windows installation from Scoop remains untested |
+| [UniqueOSS docs](https://uniqueoss.com/docs/ctp) and [GitHub Pages](https://uniqueopensource.github.io/CTP/) | Public documentation and local Wasm playground. [Desktop and mobile checks](webchecks.txt) used the offline build |
+| [GitHub Action](../action.yml) | Usable by repository reference. [All five modes](actionchecks.txt) passed locally with the downloaded archive. No PR comment was sent |
+
+## Store and catalog checks
+
+| Destination | Evidence and remaining step |
+| :--- | :--- |
+| [WinGet](https://github.com/microsoft/winget-pkgs/pull/517866) | Manifest submission open. Microsoft requested the [contributor agreement](https://github.com/microsoft/winget-pkgs/pull/517866#issuecomment-8089272915). Pending acceptance and catalog publication |
+| GitHub Actions Marketplace | The [Action](../packages/github-action/README.md) works by repository reference. A Marketplace listing was not confirmed |
+| [Chrome ZIP](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-chrome.zip) | [Automated run](https://github.com/uniqueopensource/CTP/actions/runs/51943864713) loaded the released extension in Chromium and tested masking on six offline forms. Chrome Web Store publication unconfirmed |
+| [Edge ZIP](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-edge.zip) | Identical archive to Chrome. Manifest and icons checked. Edge runtime and store publication unconfirmed |
+| [Firefox ZIP](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-firefox.zip) | Firefox manifest and archive checks passed. Firefox runtime, signing and store publication unconfirmed |
+
+Test with invented examples first. Pages can read what you type into their fields. Review [extension privacy](https://uniqueopensource.github.io/CTP/privacy.html), [security boundaries](../SECURITY.md) and the [full verification record](AUDIT.md) before handling private data.
+
+## Repeat the release checks
+
+Use a clean working directory for downloaded files. Compare hashes with the release before running downloaded code. From the repository root with the archive and a trusted native executable available, run the following commands.
+
+```sh
+python3 scripts/action_release_test.py /path/to/ctp-action.zip /path/to/ctp
+python3 scripts/integration.py /path/to/ctp
+```
+
+The [browser workflow](../.github/workflows/browser.yml) downloads the three browser archives, verifies their digests and uses an isolated Chromium profile. It fulfills page requests with simple offline forms. No provider login, real prompt or live model request participates in this test. The [Wasm vector runner](../scripts/wasm_vectors.mjs) uses whole messages. Rust tests cover byte boundaries separately.

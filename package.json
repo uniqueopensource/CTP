@@ -6,7 +6,7 @@
  "scripts": {
   "build": "node scripts/build.mjs",
   "check": "tsc --noEmit",
-  "test": "npm run check && npm run build && node --test scripts/sdk.test.mjs && node scripts/wasm.mjs",
+  "test": "npm run check && npm run build && node --test scripts/sdk.test.mjs && node scripts/wasm.mjs && node scripts/wasm_vectors.mjs",
   "package": "node scripts/package.mjs"
  },
  "devDependencies": {

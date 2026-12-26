@@ -1,0 +1,6 @@
+PASS published Action checksum and entry point
+PASS scan allowed clean text and blocked the fixture without logging it
+PASS pack wrote a masked envelope
+PASS shield wrote a masked envelope
+PASS verify-receipt discovered the signed file and rejected changed metadata
+PASS bench produced a Markdown summary

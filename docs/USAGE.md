@@ -1,5 +1,7 @@
 # Local usage
 
+[Illustrated guide](https://uniqueopensource.github.io/CTP/CTPguide.pdf) · [38 second demo](https://uniqueopensource.github.io/CTP/demo.html) · [Get CTP](../reports/CHANNELS.md)
+
 ## Start with a file
 
 Run `ctp init` once in an empty project directory. The command writes a local policy file and reports the public key path. Supply the policy explicitly to enable signing. Use file paths that do not already exist for new output. Plain text goes to stdout. Diagnostics and the local session handle go to stderr. All commands accept `--json`, `--quiet` and `--policy PATH`. Protocol transports keep their required framing.

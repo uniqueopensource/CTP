@@ -1,0 +1,12 @@
+> tsc --noEmit
+> node scripts/build.mjs
+✔ native SDK binds local sessions and excludes them on the wire (191.764118ms)
+✔ action blocks synthetic email and keeps summary private (117.60487ms)
+✔ editor command handlers with a simulated VS Code window and actual CLI (923.802962ms)
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+PASS browser Wasm module and WASI stdin
+PASS 39 Wasm vectors with whole message restoration
+PASS browser composer, preview, masked insert, counters and clipboard with simulated APIs
+PASS offline desktop and mobile, all samples, restoration, clear and no network requests

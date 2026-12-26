@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'">
+<title>CTP Local Context · Browser privacy</title>
+<link rel="stylesheet" href="guide.css"></head>
+<body><nav aria-label="CTP"><a href="./">CTP</a><a href="./">Playground</a><a href="demo.html">Demo</a><a href="CTPguide.pdf">Guide</a></nav>
+<main><article>
+<small>UniqueOSS &nbsp; / &nbsp; 26 December 2026</small>
+<h1>Browser extension privacy</h1>
+<p class="intro">CTP Local Context 0.1.0 processes text on your device. It has no analytics, advertising or remote text processing service.</p>
+<h2>What the extension reads</h2>
+<p>The composer processes your draft and text in the active prompt. When you choose Restore selection, it reads the selected text or the composer draft. It runs on ChatGPT, Claude, Gemini, Perplexity and GitHub so it can place controls near text fields.</p>
+<h2>What websites see</h2>
+<p>When you choose Pack + Shield, the extension inserts the transformed text in the page. Sites may see anything you type into their fields, even before sending. Automatic review is optional and may miss some ways of sending. Check the result. Detection rules can miss sensitive data.</p>
+<h2>Storage and clipboard</h2>
+<p>The local storage permission saves two counters for estimated tokens saved and matches masked. Drafts, reference blocks and mask mappings stay in page memory. The extension resets the session on use after about 30 minutes. Close the page to end it. Clear the extension’s local data or remove the extension to remove the counters.</p>
+<p>Restore selection uses clipboard write access. The restored text can contain sensitive values and can persist in clipboard history or sync to other devices. Clear it when you are done.</p>
+<h2>Contact</h2>
+<p>Send questions to <a href="mailto:contact@uniqueoss.com">contact@uniqueoss.com</a>. Include only invented example text. Read the <a href="https://github.com/uniqueopensource/CTP/blob/v0.1.0/SECURITY.md">security model</a> for details.</p>
+</article></main><footer>CTP Local Context · UniqueOSS</footer></body></html>
