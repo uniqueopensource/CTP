@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ctp",
+  "version": "0.1.0",
+  "description": "Mask repeated sensitive values, fold context and expand individual references locally with CTP.",
+  "author": {
+    "name": "UniqueOSS"
+  },
+  "homepage": "https://uniqueopensource.github.io/CTP/mcp.html",
+  "repository": "https://github.com/uniqueopensource/CTP",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "mcp",
+    "context",
+    "redaction",
+    "receipts"
+  ]
+}

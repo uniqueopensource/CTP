@@ -1,0 +1,17 @@
+# CTP
+
+> Context Transport Protocol 1.0 and its 0.1.0 reference implementation. Local reversible packing, sensitive value masking and optional Ed25519 receipts for AI context.
+
+## Usage
+
+- [Quick start](https://github.com/uniqueopensource/CTP/blob/main/docs/USAGE.md)
+- [MCP server installation and tools](https://github.com/uniqueopensource/CTP/blob/main/llms-install.md)
+- [MCP client configuration and downloads](https://uniqueopensource.github.io/CTP/mcp.html)
+- [Protocol specification](https://github.com/uniqueopensource/CTP/blob/v0.1.0/spec/CTP-1.0.md)
+- [Security model](https://github.com/uniqueopensource/CTP/blob/main/SECURITY.md)
+- [Verification record and limits](https://github.com/uniqueopensource/CTP/blob/main/reports/AUDIT.md)
+- [Release channels and checksums](https://github.com/uniqueopensource/CTP/blob/main/reports/CHANNELS.md)
+
+## Data handling
+
+For sensitive originals use local tools before sending context to a model. MCP tools cannot redact earlier messages. Review the output. The matching rules can miss private text. Keep session handles and original blocks on the source device.

@@ -1,0 +1,25 @@
+MCP SDK 1.32.3 with npx and the installed package for 0.1.0
+PASS MCP client connected and discovered all six tools
+PASS masking, default restoration denial, scoped expansion and stats
+PASS MCP accepted the valid receipt and rejected the changed count
+
+MCPB 2.1.2 with the five published npm binaries
+PASS darwin-arm64 manifest, executable mode and exact native binary
+PASS darwin-x64 manifest, executable mode and exact native binary
+PASS win32-x64 manifest, executable mode and exact native binary
+PASS linux-arm64 manifest, executable mode and exact native binary
+PASS linux-x64 manifest, executable mode and exact native binary
+
+Linux x64 executable extracted from the desktop bundle
+PASS MCP client connected and discovered all six tools
+PASS masking, default restoration denial, scoped expansion and stats
+PASS MCP accepted the valid receipt and rejected the changed count
+
+Chrome layout and desktop preparation with local fixtures for the npm responses
+PASS all client instructions at 390
+PASS all client instructions at 1320
+PASS download and hash darwin-arm64
+PASS download and hash darwin-x64
+PASS download and hash win32-x64
+PASS download and hash linux-arm64
+PASS download and hash linux-x64

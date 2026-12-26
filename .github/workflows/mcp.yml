@@ -1,0 +1,53 @@
+name: MCP release checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/desktop.mjs'
+      - 'scripts/check_desktop.py'
+      - 'scripts/mcp_client.mjs'
+      - 'gemini-extension.json'
+      - 'packages/mcp/**'
+      - '.github/workflows/mcp.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the verification tools
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p target/checks target/native
+          cd target/checks
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @anthropic-ai/mcpb@2.1.2 @modelcontextprotocol/sdk@1.32.3 @uniqueoss/ctp@0.1.0
+      - name: Exercise the published server using the MCP SDK
+        run: |
+          cp scripts/mcp_client.mjs target/checks/
+          node target/checks/mcp_client.mjs
+      - name: Validate the five native bundles
+        run: |
+          set -euo pipefail
+          for os in linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64; do
+            curl -fsSL --retry 3 "https://registry.npmjs.org/@uniqueoss/ctp-${os}/-/ctp-${os}-0.1.0.tgz" -o "target/native/uniqueoss-ctp-$os-0.1.0.tgz"
+          done
+          node scripts/desktop.mjs target/native
+          git diff --exit-code -- docs/bundle.js docs/MCPB-SHA256SUMS docs/desktop.json
+          python3 scripts/check_desktop.py target/native target/checks/node_modules/.bin/mcpb
+          unzip dist/desktop/ctp-0.1.0-linux-x64.mcpb server/ctp -d target/client
+          node target/checks/mcp_client.mjs target/client/server/ctp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CTP-desktop
+          path: |
+            dist/desktop/*.mcpb
+            docs/MCPB-SHA256SUMS

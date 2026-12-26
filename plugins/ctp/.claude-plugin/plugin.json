@@ -1,0 +1,33 @@
+{
+  "name": "ctp",
+  "version": "0.1.0",
+  "description": "Mask repeated sensitive values, fold context and expand individual references locally with CTP.",
+  "author": {
+    "name": "UniqueOSS"
+  },
+  "homepage": "https://uniqueopensource.github.io/CTP/mcp.html",
+  "repository": "https://github.com/uniqueopensource/CTP",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "mcp",
+    "context",
+    "redaction",
+    "receipts"
+  ],
+  "mcpServers": {
+    "ctp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@uniqueoss/ctp@0.1.0",
+        "mcp"
+      ]
+    }
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}

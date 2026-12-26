@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self'; connect-src 'self' https://registry.npmjs.org; base-uri 'none'; form-action 'none'">
+<title>CTP MCP server · Install for your AI assistant</title>
+<meta name="description" content="Add the CTP MCP server to your editor, terminal or desktop app. Try six local tools for context packing, masking, expansion and signed receipts.">
+<link rel="canonical" href="https://uniqueopensource.github.io/CTP/mcp.html">
+<link rel="icon" href="ctp.png"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="mcp.css">
+<script src="mcp.js" defer></script>
+</head>
+<body>
+<nav aria-label="CTP"><a href="./"><img src="ctp.png" width="35" height="35" alt="">CTP</a><a href="./">Playground</a><a href="demo.html">Demo</a><a href="CTPguide.pdf">Guide</a></nav>
+<main>
+<small>UNIQUEOSS &nbsp; / &nbsp; MCP SERVER &nbsp; / &nbsp; 0.1.0</small>
+<h1>Connect CTP to your assistant</h1>
+<p class="intro">Give your assistant six tools to mask text, fold repeated lines, expand references, check receipts and read local totals. No CTP account or API key needed.</p>
+<div class="grid">
+<section>
+<h2>Choose your client</h2>
+<label for="client">Installation method</label>
+<select id="client">
+<option value="codex">Codex CLI</option><option value="claude">Claude Code</option>
+<option value="copilot">GitHub Copilot CLI</option><option value="vscode">VS Code</option>
+<option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option>
+<option value="desktop">Claude Desktop</option><option value="cline">Cline</option>
+<option value="generic">Other MCP clients</option>
+<option value="docker">Docker</option><option value="native">Installed CTP binary</option>
+</select>
+<p id="instruction">Run in your terminal. Review the command before approving it.</p>
+<pre><code id="config">codex mcp add ctp -- npx -y @uniqueoss/ctp@0.1.0 mcp</code></pre>
+<div class="buttons"><button id="copy">Copy command</button><a id="deep" hidden>Open in Cursor</a><a id="file" hidden>Save config</a></div>
+<p class="note" id="dependency">The npm command requires Node.js 20 or newer and downloads CTP on first use.</p>
+</section>
+<section id="bundle">
+<h2>Get a desktop bundle</h2>
+<label for="platform">For clients that support MCPB</label>
+<select id="platform">
+<option value="darwin-arm64">macOS · Apple silicon</option>
+<option value="darwin-x64">macOS · Intel</option>
+<option value="win32-x64">Windows · x64</option>
+<option value="linux-x64">Linux · x64</option>
+<option value="linux-arm64">Linux · ARM64</option>
+</select>
+<p>Choose your computer, then open the downloaded file in your MCP client. Review the publisher and permissions before installing.</p>
+<button id="build">Download .mcpb</button>
+<p role="status" id="status" aria-live="polite">Ready to prepare a native bundle.</p>
+<p class="note">Your browser downloads about 9 MB from npm, checks the release hash, builds the bundle locally and checks its <a href="MCPB-SHA256SUMS">SHA256 digest</a>. No Node.js installation required. These bundles are unsigned.</p>
+</section></div>
+<noscript>Enable JavaScript for client selection and bundle downloads. <a href="https://github.com/uniqueopensource/CTP/blob/main/llms-install.md">Use the plain text setup guide</a> for manual installation.</noscript>
+<h2>Test the connection</h2>
+<p>Restart your client and check for six tools. Try this example using invented data.</p>
+<blockquote>Use <code>ctp_shield</code> on “Email dev@example.test twice dev@example.test”. Show the masked result.</blockquote>
+<p>Expected output</p>
+<pre class="result"><code>Email [[EMAIL_1]] twice [[EMAIL_1]]</code></pre>
+<h2>Keep the original private</h2>
+<p>Text in a conversation may already have reached your model before it calls a tool. For sensitive files, run <code>ctp pipe input.txt</code> locally or use the <a href="./">playground</a> first. Check the output before sharing it. Masking rules can miss sensitive text.</p>
+<details><summary>What the six tools do</summary>
+<dl>
+<dt>ctp_shield</dt><dd>Replace recognized values with consistent placeholders.</dd>
+<dt>ctp_pack</dt><dd>Mask first, then fold repeated material into references.</dd>
+<dt>ctp_expand</dt><dd>Read a masked block by its reference during the same process.</dd>
+<dt>ctp_stats</dt><dd>Read aggregate local counters.</dd>
+<dt>ctp_verify_receipt</dt><dd>Check a signed receipt using a trusted public key.</dd>
+<dt>ctp_unshield</dt><dd>Restore known placeholders in a trusted local session. This operation is blocked by default, including in the desktop bundles.</dd>
+</dl></details>
+<p class="note"><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.uniqueopensource%2Fctp/versions/0.1.0">Official registry entry</a> · <a href="https://github.com/uniqueopensource/CTP/blob/main/reports/mcpcheck.txt">Test results</a></p>
+</main>
+<footer><a href="https://github.com/uniqueopensource/CTP">Source</a><a href="https://uniqueoss.com/docs/ctp">Documentation</a><a href="https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0">All downloads</a></footer>
+</body></html>

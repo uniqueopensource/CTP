@@ -6,7 +6,7 @@ Send a smaller view of a file to a model, keep its original values on your devic
 
 **0.1.0 · Protocol 1.0 · MIT OR Apache-2.0**
 
-[Try CTP in your browser](https://uniqueopensource.github.io/CTP/) · [Watch the 38 second demo](https://uniqueopensource.github.io/CTP/demo.html) · [Read the illustrated guide](https://uniqueopensource.github.io/CTP/CTPguide.pdf) · [Download CTP](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0)
+[Try CTP in your browser](https://uniqueopensource.github.io/CTP/) · [Install the MCP server](https://uniqueopensource.github.io/CTP/mcp.html) · [Watch the 38 second demo](https://uniqueopensource.github.io/CTP/demo.html) · [Read the illustrated guide](https://uniqueopensource.github.io/CTP/CTPguide.pdf) · [Download CTP](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0)
 
 [Specification](spec/CTP-1.0.md) · [Usage](docs/USAGE.md) · [Verification](reports/AUDIT.md) · [Release status](reports/CHANNELS.md) · [Security](SECURITY.md) · [UniqueOSS docs](https://uniqueoss.com/docs/ctp)
 
@@ -37,6 +37,16 @@ The following is an observed wrap result from [the local integration test](scrip
 ```text
 Tokens saved 135 | Secrets masked 1 | Latency 0.725 ms | Receipt verified
 ```
+
+## Connect a coding assistant
+
+Use the [client setup page](https://uniqueopensource.github.io/CTP/mcp.html) for Codex, Claude Code, GitHub Copilot CLI, Gemini CLI, VS Code, Cline, Cursor and native desktop downloads. The [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.uniqueopensource%2Fctp/versions/0.1.0) lists the official npm version. To start a local server over stdio, run the following.
+
+```sh
+npx -y @uniqueoss/ctp@0.1.0 mcp
+```
+
+The server waits for an MCP client. See the [manual installation guide and tool examples](llms-install.md). A model can receive your prompt before it calls a tool. Run `ctp pipe` locally before sharing sensitive files.
 
 ## What travels
 

@@ -1,0 +1,15 @@
+{
+  "name": "uniqueoss-ctp",
+  "owner": {
+    "name": "UniqueOSS"
+  },
+  "plugins": [
+    {
+      "name": "ctp",
+      "version": "0.1.0",
+      "description": "Mask repeated sensitive values, fold context and expand individual references locally with CTP.",
+      "source": "./plugins/ctp"
+    }
+  ],
+  "description": "The CTP tools for local context masking, packing and receipt verification."
+}

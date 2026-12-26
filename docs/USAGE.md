@@ -58,6 +58,8 @@ For a local protocol exchange, POST UTF8 text to /ctp/transform with Accept-Enco
 
 ## MCP
 
+Use the [client configurator and native desktop downloads](https://uniqueopensource.github.io/CTP/mcp.html) or the [manual setup guide](../llms-install.md).
+
 The modern transport accepts the version 2026-07-28 using server/discover, tools/list and tools/call. HTTP checks MCP-Protocol-Version and Mcp-Method headers against the body and Mcp-Name for tools/call. Supply the version, client information and capabilities in params._meta. A legacy initialize response is available for stdio clients. Use one local server per trust boundary. The unshield tool is disabled unless explicitly enabled for a trusted local client.
 
 ```json

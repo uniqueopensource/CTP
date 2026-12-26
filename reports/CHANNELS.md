@@ -25,6 +25,19 @@ The [release](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) uses 
 | [UniqueOSS docs](https://uniqueoss.com/docs/ctp) and [GitHub Pages](https://uniqueopensource.github.io/CTP/) | Public documentation and local Wasm playground. [Desktop and mobile checks](webchecks.txt) used the offline build |
 | [GitHub Action](../action.yml) | Usable by repository reference. [All five modes](actionchecks.txt) passed locally with the downloaded archive. No PR comment was sent |
 
+## MCP downloads and integrations
+
+The [MCP setup page](https://uniqueopensource.github.io/CTP/mcp.html) provides client configuration and five unsigned desktop downloads. The browser prepares each bundle locally using the published native package and compares both input and output to recorded hashes. [Bundle digests](../docs/MCPB-SHA256SUMS) · [Client and archive checks](mcpcheck.txt)
+
+| Integration | Scope of verification |
+| :--- | :--- |
+| MCP SDK | Version 1.32.3 listed all tools, checked masking and expansion, enforced default denial of restoration, accepted a signed receipt and rejected a changed count |
+| Native MCPB | Verified the five manifests using MCPB 2.1.2 and compared their executables byte for byte to the npm archives. The extracted Linux x64 executable passed the client tests. GUI installation remains unverified |
+| GitHub Copilot CLI | The local plugin was discovered as CTP 0.1.0. Both Agent Plugins 1.0 schemas passed |
+| Claude Code | The CLI validated the [UniqueOSS catalog](../.claude-plugin/marketplace.json) and [plugin](../plugins/ctp). Third party marketplace review is separate |
+| Gemini CLI | A [root extension manifest](../gemini-extension.json) uses the pinned npm launch command. The repository has the discovery topic. Automatic gallery inclusion remains unconfirmed |
+| Codex, Cline, Cursor and VS Code | Client instructions and copyable configuration. Individual interactive installations remain unverified |
+
 ## Store and catalog checks
 
 | Destination | Evidence and remaining step |

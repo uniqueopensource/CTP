@@ -1,0 +1,15 @@
+{
+  "name": "ctp",
+  "version": "0.1.0",
+  "description": "Mask repeated sensitive values, fold context and expand individual references locally with CTP.",
+  "mcpServers": {
+    "ctp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@uniqueoss/ctp@0.1.0",
+        "mcp"
+      ]
+    }
+  }
+}
