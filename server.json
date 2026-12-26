@@ -1,0 +1,8 @@
+{
+  "$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name":"io.github.uniqueopensource/ctp",
+  "description":"Mask and pack text locally, expand references and verify signed receipts.",
+  "version":"0.1.0",
+  "repository":{"url":"https://github.com/uniqueopensource/CTP","source":"github"},
+  "packages":[{"registryType":"npm","identifier":"@uniqueoss/ctp","version":"0.1.0","transport":{"type":"stdio"},"packageArguments":[{"type":"positional","value":"mcp","valueHint":"command"}]}]
+}
