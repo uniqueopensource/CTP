@@ -101,7 +101,7 @@ Savings measure the immediate prompt. Some views retain only a sample and a refe
 | Chrome, Edge, Firefox | Open the local composer before entering sensitive text. [Review privacy and clipboard behavior](https://uniqueopensource.github.io/CTP/privacy.html) |
 | Playground | [Try the Wasm app](https://uniqueopensource.github.io/CTP/) or open the downloaded `index.html` locally |
 | Node, Python, C, Wasm | [SDK examples](docs/USAGE.md#sdk-examples) and [C header](crates/ctp-ffi/ctp.h) |
-| CI | [Action inputs and permissions](packages/github-action/README.md) |
+| CI | [GitHub Actions Marketplace](https://github.com/marketplace/actions/ctp-context-check) · [Action inputs and permissions](packages/github-action/README.md) |
 
 ## Distribution
 

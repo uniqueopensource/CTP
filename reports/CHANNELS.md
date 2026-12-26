@@ -23,7 +23,7 @@ The [release](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0) uses 
 | [Homebrew tap](https://github.com/uniqueopensource/homebrewctp) | Public formula in the project tap. Archive digests checked. Native installation on macOS remains untested |
 | [Scoop bucket](https://github.com/uniqueopensource/scoopctp) | Public Windows manifest in the project bucket. ZIP digest checked. Windows installation from Scoop remains untested |
 | [UniqueOSS docs](https://uniqueoss.com/docs/ctp) and [GitHub Pages](https://uniqueopensource.github.io/CTP/) | Public documentation and local Wasm playground. [Desktop and mobile checks](webchecks.txt) used the offline build |
-| [GitHub Action](../action.yml) | Usable by repository reference. [All five modes](actionchecks.txt) passed locally with the downloaded archive. No PR comment was sent |
+| [GitHub Actions Marketplace](https://github.com/marketplace/actions/ctp-context-check) | CTP context check is listed under Security and Continuous integration. [Action inputs](../action.yml). [All five modes](actionchecks.txt) passed locally with the downloaded archive. No PR comment was sent |
 
 ## MCP downloads and integrations
 
@@ -38,12 +38,18 @@ The [MCP setup page](https://uniqueopensource.github.io/CTP/mcp.html) provides c
 | Gemini CLI | A [root extension manifest](../gemini-extension.json) uses the pinned npm launch command. The repository has the discovery topic. Automatic gallery inclusion remains unconfirmed |
 | Codex, Cline, Cursor and VS Code | Client instructions and copyable configuration. Individual interactive installations remain unverified |
 
+The [hosted MCP release run](https://github.com/uniqueopensource/CTP/actions/runs/51947474772) rebuilt all five bundles, verified the published checksums and ran the extracted Linux server with the MCP SDK. The package checks also run on changes to the MCP release scripts.
+
+## Discovery and preservation
+
+* [Software Heritage request 2810788](https://archive.softwareheritage.org/api/1/origin/save/2810788/) was accepted for processing. An archive snapshot still needs confirmation.
+* IndexNow returned HTTP 202 for the five public entries in the [sitemap](https://uniqueopensource.github.io/CTP/sitemap.xml). This response confirms receipt only.
+
 ## Store and catalog checks
 
 | Destination | Evidence and remaining step |
 | :--- | :--- |
 | [WinGet](https://github.com/microsoft/winget-pkgs/pull/517866) | Manifest submission open. Microsoft requested the [contributor agreement](https://github.com/microsoft/winget-pkgs/pull/517866#issuecomment-8089272915). Pending acceptance and catalog publication |
-| GitHub Actions Marketplace | The [Action](../packages/github-action/README.md) works by repository reference. A Marketplace listing was not confirmed |
 | [Chrome ZIP](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-chrome.zip) | [Automated run](https://github.com/uniqueopensource/CTP/actions/runs/51943864713) loaded the released extension in Chromium and tested masking on six offline forms. Chrome Web Store publication unconfirmed |
 | [Edge ZIP](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-edge.zip) | Identical archive to Chrome. Manifest and icons checked. Edge runtime and store publication unconfirmed |
 | [Firefox ZIP](https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/ctp-firefox.zip) | Firefox manifest and archive checks passed. Firefox runtime, signing and store publication unconfirmed |
