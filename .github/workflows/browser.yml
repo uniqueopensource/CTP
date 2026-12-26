@@ -1,0 +1,33 @@
+name: Released browser packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/mv3_release_test.py'
+      - '.github/workflows/browser.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare an isolated Chromium profile
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps --no-shell
+      - name: Download and check the public packages
+        run: |
+          set -euo pipefail
+          for store in chrome edge firefox; do
+            file=ctp-$store.zip
+            curl -fsSL --retry 3 "https://github.com/uniqueopensource/CTP/releases/download/v0.1.0/$file" -o "$RUNNER_TEMP/$file"
+          done
+          python scripts/mv3_release_test.py "$RUNNER_TEMP"
