@@ -2,7 +2,7 @@
  "name":"ctp","displayName":"CTP","publisher":"uniqueoss","version":"0.1.0",
  "license":"MIT OR Apache-2.0","repository":"https://github.com/uniqueopensource/CTP",
  "description":"Pack or mask local context before copying it into AI tools.",
- "engines":{"vscode":"^1.96.0"},"categories":["Other"],"main":"./extension.cjs","icon":"icon.png",
+ "engines":{"vscode":"^1.96.0"},"categories":["Other"],"main":"./extension.cjs","icon":"icon.png","files":["extension.cjs","icon.png","LICENSE-MIT","LICENSE-APACHE","README.md"],
  "capabilities":{"untrustedWorkspaces":{"supported":false}},
  "contributes":{
  "commands":[

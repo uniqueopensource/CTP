@@ -66,9 +66,12 @@ fn restore(args: &Args, t: &Restore, unshield: bool) -> Res<()> {
     if unshield && t.session.is_none() {
         return Err(Error::Missing.into());
     }
-    let (e, mut st) = disk::load(t.session.as_deref(), &sha(x))?;
+    let (e, mut st) = disk::load(t.session.as_deref(), &sha(x), supplied.as_ref())?;
     if supplied.as_ref().is_some_and(|env| env != &e) {
         return Err(Error::Integrity.into());
+    }
+    if t.session.is_none() && supplied.is_none() && matches!(e.mode, Mode::Shield | Mode::Pipe) {
+        return Err(Error::Missing.into());
     }
     let out = if let Some(id) = &t.reference {
         let p = e

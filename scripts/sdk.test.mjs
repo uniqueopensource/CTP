@@ -28,3 +28,31 @@ test('action blocks synthetic email and keeps summary private',()=>{
  assert.equal(result.status,2);assert(!readFileSync(join(tmp,'summary'),'utf8').includes('@'))
 })
 process.on('exit',()=>rmSync(tmp,{recursive:true,force:true}))
+
+test('editor command handlers with a simulated VS Code window and actual CLI',async()=>{
+ const {createRequire}=await import('node:module')
+ const require=createRequire(import.meta.url)
+ const handlers={},bar={show(){}},view={}
+ let text='INFO ready\n'.repeat(48)+'ERROR user test@example.test',copied='',expanded=''
+ const editor={
+   commands:{registerCommand:(name,fn)=>{handlers[name]=fn}},
+   env:{clipboard:{writeText:s=>{copied=s}}},
+   workspace:{getConfiguration:()=>({get:()=>sdk.binary()}),openTextDocument:({content})=>content},
+   StatusBarAlignment:{Right:1},ViewColumn:{Beside:2},
+   window:{createStatusBarItem:()=>bar,activeTextEditor:{selection:{isEmpty:true},document:{getText:()=>text}},
+     createWebviewPanel:()=>({webview:view}),showTextDocument:s=>{expanded=s},showErrorMessage:s=>assert.fail(s)}
+ }
+ const mod={exports:{}}
+ const code=readFileSync('dist/vscode/extension.cjs','utf8')
+ new Function('module','require',code)(mod,name=>name==='vscode'?editor:require(name))
+ mod.exports.activate({subscriptions:[]})
+ assert.equal(Object.keys(handlers).length,7)
+ await handlers['ctp.copy']()
+ assert.match(copied,/\[\[EMAIL_1\]\]/);assert(!copied.includes('@example.test'))
+ text=copied.match(/@ref:[0-9a-f]{8}/)[0]
+ await handlers['ctp.unpack']()
+ assert.equal(expanded,'INFO ready\n'.repeat(48))
+ text='test@example.test'
+ await handlers['ctp.diff']()
+ assert.match(bar.text,/1 masked/);assert.match(view.html,/cl100k/);assert.match(view.html,/Output SHA256/)
+})

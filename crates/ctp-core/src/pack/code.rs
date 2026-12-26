@@ -66,6 +66,9 @@ fn parse(src: &str, kind: &str, opt: &Pack) -> Vec<(usize, usize)> {
     ranges
 }
 pub(super) fn fold<S: Store>(v: &mut View<S>, kind: &str, opt: &Pack) -> Result<()> {
+    if kind == "sql" && opt.focus.iter().any(|f| v.src.contains(f)) {
+        return Ok(());
+    }
     #[cfg(not(target_arch = "wasm32"))]
     {
         let ranges = parse(v.src, kind, opt);

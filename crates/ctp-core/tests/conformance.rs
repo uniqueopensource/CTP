@@ -111,3 +111,73 @@ proptest! {
  for m in [Mode::Pack,Mode::Shield,Mode::Pipe]{let mut st=e.state(1);let y=e.transform(&x,m,&mut st,1).unwrap();prop_assert_eq!(st.restore(&y,1).unwrap(),x.clone());if m==Mode::Shield{prop_assert_eq!(split(&mut st.vault,&y.payload),x.clone())}}
  }
 }
+
+#[test]
+fn all_native_grammars_and_focus() {
+    for (lang, head, body, end) in [
+        ("rust", "fn work(){", " let _ = 4;", "}"),
+        (
+            "typescript",
+            "function work():void {",
+            " console.log(4);",
+            "}",
+        ),
+        ("javascript", "function work(){", " console.log(4);", "}"),
+        (
+            "python",
+            "def work():\n    \"\"\"doc\"\"\"\n",
+            "    print(4)\n",
+            "",
+        ),
+        ("go", "package demo\nfunc work(){", " println(4);", "}"),
+        ("c", "void work(){", " foo(4);", "}"),
+        ("java", "class A {void work(){", " foo(4);", "}}"),
+        ("sql", "SELECT * FROM work WHERE id IN (", " 123,", " 0);"),
+    ] {
+        let src = format!("{head}{}{end}", body.repeat(80));
+        let policy = format!("[pack]\ncontent_type='{lang}'");
+        let e = Engine::new(&policy).unwrap();
+        let mut st = e.state(1);
+        let out = e.transform(&src, Mode::Pack, &mut st, 1).unwrap();
+        assert!(out.payload.contains("@ref:"), "grammar {lang}");
+        assert!(out.payload.contains("work"));
+        if lang == "python" {
+            assert!(out.payload.contains("doc"))
+        }
+        assert_eq!(st.restore(&out, 1).unwrap(), src);
+        let focus = Engine::new(&(policy + "\nfocus=['work']")).unwrap();
+        let out = focus
+            .transform(&src, Mode::Pack, &mut focus.state(1), 1)
+            .unwrap();
+        assert_eq!(out.payload, src);
+    }
+}
+#[test]
+fn reject_trailing_data_and_wrong_keys() {
+    let e = Engine::new("").unwrap();
+    let mut v = e.transform("abc", Mode::Pack, &mut e.state(1), 1).unwrap();
+    for cbor in [true, false] {
+        let mut b = v.encode(cbor).unwrap();
+        b.push(0);
+        assert!(Envelope::decode(&b, cbor).is_err());
+    }
+    v.receipt.sign(&[1; 32]).unwrap();
+    assert!(v.receipt.verify(Some(&[9; 32]), None, None).is_err());
+    assert!(v.receipt.verify(None, Some("abc"), None).is_err());
+}
+#[test]
+fn log_trace_and_preservation() {
+    let trace = "ERROR server stopped\n  frame 1\n  frame 2\n";
+    let s = format!(
+        "{}{}{}",
+        "INFO boot\n".repeat(200),
+        trace,
+        "INFO ok\n".repeat(150)
+    );
+    let e = Engine::new("").unwrap();
+    let mut st = e.state(4);
+    let y = e.transform(&s, Mode::Pack, &mut st, 4).unwrap();
+    assert!(y.payload.contains(trace));
+    assert_eq!(st.restore(&y, 4).unwrap(), s);
+    assert!(Engine::new("[shield]\ncustom=['(']").is_err());
+}

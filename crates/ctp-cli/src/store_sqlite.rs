@@ -58,8 +58,12 @@ pub fn home() -> Res<PathBuf> {
 fn db() -> Res<Connection> {
     let c = Connection::open(home()?.join("store.sqlite"))?;
     c.busy_timeout(std::time::Duration::from_secs(5))?;
-    c.execute_batch("CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, hash TEXT, expires INTEGER, data BLOB); CREATE INDEX IF NOT EXISTS idx ON sessions(hash);CREATE TABLE IF NOT EXISTS totals(id INTEGER PRIMARY KEY, requests INTEGER, saved INTEGER, masked INTEGER, micros INTEGER); INSERT OR IGNORE INTO totals VALUES(1,0,0,0,0);")?;
+    c.execute_batch("CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, hash TEXT, expires INTEGER, data BLOB); CREATE INDEX IF NOT EXISTS idx ON sessions(hash); CREATE TABLE IF NOT EXISTS lookup(wire TEXT PRIMARY KEY,id TEXT);CREATE TABLE IF NOT EXISTS totals(id INTEGER PRIMARY KEY, requests INTEGER, saved INTEGER, masked INTEGER, micros INTEGER); INSERT OR IGNORE INTO totals VALUES(1,0,0,0,0);")?;
     c.execute("DELETE FROM sessions WHERE expires<=?1", [now()])?;
+    c.execute(
+        "DELETE FROM lookup WHERE id NOT IN (SELECT id FROM sessions)",
+        [],
+    )?;
     Ok(c)
 }
 fn cipher() -> Res<LessSafeKey> {
@@ -98,10 +102,29 @@ pub fn save(e: &Envelope, state: &State) -> Res<String> {
             buf.as_slice()
         ],
     )?;
+    db()?.execute(
+        "INSERT OR REPLACE INTO lookup(wire,id) VALUES(?1,?2)",
+        params![sha(e.encode(false)?), id],
+    )?;
     Ok(id)
 }
-pub fn load(id: Option<&str>, hash: &str) -> Res<(Envelope, State)> {
+pub fn load(id: Option<&str>, hash: &str, supplied: Option<&Envelope>) -> Res<(Envelope, State)> {
     let conn = db()?;
+    let by_wire: Option<String> = if id.is_none()
+        && let Some(e) = supplied
+    {
+        Some(
+            conn.query_row(
+                "SELECT id FROM lookup WHERE wire=?1",
+                [sha(e.encode(false)?)],
+                |r| r.get(0),
+            )
+            .map_err(|_| Error::Integrity)?,
+        )
+    } else {
+        None
+    };
+    let id = id.or(by_wire.as_deref());
     let mut q=conn.prepare("SELECT id,data FROM sessions WHERE CASE WHEN ?1 IS NULL THEN hash=?2 ELSE id=?1 END LIMIT 2")?;
     let mut rows = q.query(params![id, hash])?;
     let row = rows.next()?.ok_or(Error::Missing)?;

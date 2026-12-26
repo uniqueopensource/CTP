@@ -58,7 +58,11 @@ with tempfile.TemporaryDirectory() as tmp:
     Path('out').write_text(doc['payload'])
     assert c('unpack','--session',sid,data=y.stdout).stdout==raw
     assert c('unshield','--session',sid,data=b'Hi [[EMAIL_1]]').stdout==('Hi '+email).encode()
-    c('receipt','verify','proof.json','--input','original','--output','out','--pubkey',pub)
+    other=c('pipe','--json',data=raw.replace(b'alice',b'bobby'))
+    assert json.loads(other.stdout)['payload']==doc['payload']
+    assert c('unpack',data=y.stdout).stdout==raw
+    assert c('unpack',data=other.stdout).stdout==raw.replace(b'alice',b'bobby')
+    c('receipt','verify' ,'proof.json','--input','original','--output','out','--pubkey',pub)
     c('verify','proof.json','--input','out','--pubkey',pub,code=3)
     Path('limited.toml').write_text('[pack]\nmax_tokens=1')
     c('pack','--policy','limited.toml',data=raw,code=2)
@@ -93,7 +97,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for path in ['/ctp/health' ,'/ctp/stats']:assert client.open(url+path).status==200
         try:post(url+'/v1/messages',{},dict(Origin='https://example.test'));raise AssertionError()
         except HTTPError as exc:assert exc.code==403
-        print('PASS six provider routes, SSE splits, request masking, response restoration and origin checks')
+        print('PASS six provider routes, SSE splits, JSON and CBOR negotiation, expansion, masking, restoration and origin checks')
     finally:p.terminate();p.wait()
     Path('demo.py').write_text("""import os,urllib.request,json
 u=os.environ['OPENAI_BASE_URL']+'/chat/completions'

@@ -21,4 +21,5 @@ npm ci --no-audit --no-fund
 npm test
 npm run package
 python3 scripts/playground_test.py
+python3 scripts/browser_test.py
 echo "PASS local audit"
