@@ -121,3 +121,6 @@ The [release checklist](reports/CHANNELS.md) links to the published packages and
 | [GHCR](https://github.com/orgs/uniqueopensource/packages/container/package/ctp) | `docker run --rm -i ghcr.io/uniqueopensource/ctp:0.1.0 pipe --no-store` |
 
 Check archive hashes against the release checklist before extracting. See [release procedures](docs/RELEASE.md), [contributing](CONTRIBUTING.md) and both [MIT](LICENSE-MIT) and [Apache](LICENSE-APACHE) license texts.
+
+<!-- CONTRIBUTORS:START -->
+<!-- CONTRIBUTORS:END -->
