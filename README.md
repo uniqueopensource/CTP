@@ -1,6 +1,6 @@
 # CTP — gzip + HTTPS + signed receipts for AI, APIs, and MCP.
 
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/CTP/pkgs/container/ctp)
+[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/ctp?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/ctp)
 
 <img src="assets/wordmark.svg" width="210" alt="CTP">
 
@@ -45,7 +45,7 @@ Tokens saved 135 | Secrets masked 1 | Latency 0.725 ms | Receipt verified
 No Node or npm needed. Pipe any text through it:
 
 ```sh
-echo "Email dev@example.test" | docker run --rm -i ghcr.io/uniqueopensource/ctp:0.1.0 pipe --no-store
+echo "Email dev@example.test" | docker run --rm -i uniqueoss/ctp:0.1.0 pipe --no-store
 ```
 
 ## Connect a coding assistant
