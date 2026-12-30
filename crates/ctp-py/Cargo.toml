@@ -11,7 +11,7 @@ crate-type=["cdylib","rlib"]
 ctp-core.workspace=true
 serde_json.workspace=true
 hex.workspace=true
-pyo3={version="0.25",features=["abi3-py39"]}
+pyo3={version="0.29",features=["abi3-py39"]}
 time.workspace=true
 [features]
 extension-module=["pyo3/extension-module"]

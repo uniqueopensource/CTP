@@ -21,7 +21,7 @@ clap={version="4",features=["derive"]}
 ring="0.17"
 rusqlite={version="0.34",features=["bundled"]}
 base64="0.22"
-ratatui={version="0.29",default-features=false,features=["crossterm"]}
+ratatui={version="0.30",default-features=false,features=["crossterm"]}
 axum="0.8"
 tokio={version="1",features=["full"]}
 reqwest={version="0.12",default-features=false,features=["rustls-tls","json","stream"]}
