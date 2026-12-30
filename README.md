@@ -1,5 +1,7 @@
 # CTP — gzip + HTTPS + signed receipts for AI, APIs, and MCP.
 
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/CTP/pkgs/container/ctp)
+
 <img src="assets/wordmark.svg" width="210" alt="CTP">
 
 Send a smaller view of a file to a model, keep its original values on your device and check what changed with a signed receipt.
@@ -36,6 +38,14 @@ The following is an observed wrap result from [the local integration test](scrip
 
 ```text
 Tokens saved 135 | Secrets masked 1 | Latency 0.725 ms | Receipt verified
+```
+
+## Run with Docker
+
+No Node or npm needed. Pipe any text through it:
+
+```sh
+echo "Email dev@example.test" | docker run --rm -i ghcr.io/uniqueopensource/ctp:0.1.0 pipe --no-store
 ```
 
 ## Connect a coding assistant
