@@ -14,9 +14,14 @@
   "@types/chrome": "0.0.320",
   "@types/node": "22.18.6",
   "@types/vscode": "1.96.0",
-  "@vscode/vsce": "3.6.2",
+  "@vscode/vsce": "4.1.1",
   "esbuild": "0.25.12",
-  "fflate": "0.8.2",
+  "fflate": "0.8.4",
   "typescript": "5.9.3"
+ },
+ "overrides": {
+  "@vscode/vsce": {
+   "minimatch": "^11.0.31"
+  }
  }
 }

@@ -204,8 +204,13 @@ async fn expand(Shared(a): Shared<App>, h: HeaderMap, Json(q): Json<Value>) -> R
     }
     StatusCode::NOT_FOUND.into_response()
 }
-fn upstream(path: &str) -> Res<String> {
-    let (base, key) = match path {
+/// Builds the provider address for a request. The host comes from this list or the owner's
+/// settings. The caller only supplies the path and query, so a request can never pick a host.
+fn upstream(uri: &Uri) -> Res<reqwest::Url> {
+    if uri.scheme().is_some() || uri.authority().is_some() {
+        return Err(Error::Policy.into());
+    }
+    let (base, key) = match uri.path() {
         "/v1/chat/completions" | "/v1/responses" | "/v1/embeddings" => {
             ("https://api.openai.com", "CTP_OPENAI_UPSTREAM")
         }
@@ -217,14 +222,19 @@ fn upstream(path: &str) -> Res<String> {
         ),
         _ => return Err(Error::Policy.into()),
     };
-    let url = std::env::var(key).unwrap_or_else(|_| base.to_string());
-    let target = reqwest::Url::parse(&url)?;
-    if target.scheme() != "https"
-        && !(target.scheme() == "http" && target.host_str() == Some("127.0.0.1"))
-    {
+    let base = std::env::var(key).unwrap_or_else(|_| base.to_string());
+    let mut url = reqwest::Url::parse(&base)?;
+    if url.scheme() != "https" && !(url.scheme() == "http" && url.host_str() == Some("127.0.0.1")) {
         return Err(Error::Policy.into());
     }
-    Ok(url.trim_end_matches('/').to_owned())
+    let path = format!("{}{}", url.path().trim_end_matches('/'), uri.path());
+    url.set_path(&path);
+    // The parser resolves "..", "%2e%2e" and backslashes, which could lead out of the allowed paths.
+    if url.path() != path {
+        return Err(Error::Policy.into());
+    }
+    url.set_query(uri.query());
+    Ok(url)
 }
 fn outgoing(a: &App, st: &mut State, v: &mut Value, key: &str, masks: &mut usize) -> Res<()> {
     match v {
@@ -392,10 +402,7 @@ async fn forward(Shared(a): Shared<App>, h: HeaderMap, uri: Uri, b: Bytes) -> Re
     }
 }
 async fn process(a: App, h: HeaderMap, uri: Uri, b: Bytes) -> Res<Response> {
-    let url = upstream(uri.path())?;
-    if uri.scheme().is_some() || uri.authority().is_some() {
-        return Err(Error::Policy.into());
-    }
+    let url = upstream(&uri)?;
     let start = Instant::now();
     let x = std::str::from_utf8(&b).map_err(|_| Error::Wire)?;
     let mut data: Value = serde_json::from_str(x).map_err(|_| Error::Wire)?;
@@ -408,7 +415,7 @@ async fn process(a: App, h: HeaderMap, uri: Uri, b: Bytes) -> Res<Response> {
     let e = body_receipt(&a.cfg, x, serde_json::to_string(&data)?, n, start)?;
     let mut req = a
         .client
-        .post(format!("{url}{uri}"))
+        .post(url)
         .header("content-type", "application/json");
     let permitted: &[&str] = if uri.path() == "/v1/messages" {
         &[
@@ -516,4 +523,45 @@ pub async fn wrap(cfg: Arc<Config>, cmd: &[String], quiet: bool, json: bool) -> 
         }
     }
     Ok(status.code().unwrap_or(1) as u8)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn sent(target: &str) -> Option<String> {
+        upstream(&target.parse().ok()?).ok().map(String::from)
+    }
+    #[test]
+    fn requests_only_reach_the_listed_provider_paths() {
+        for (target, url) in [
+            ("/v1/responses", "https://api.openai.com/v1/responses"),
+            (
+                "/v1/messages?beta=true",
+                "https://api.anthropic.com/v1/messages?beta=true",
+            ),
+            (
+                "/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse&x=a%20b",
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse&x=a%20b",
+            ),
+            (
+                "/v1/models/gemini%3AgenerateContent",
+                "https://generativelanguage.googleapis.com/v1/models/gemini%3AgenerateContent",
+            ),
+            ("/api/chat", "http://127.0.0.1:11434/api/chat"),
+        ] {
+            assert_eq!(sent(target).as_deref(), Some(url));
+        }
+        for target in [
+            "/other",
+            "/v1/chat/completions/../../admin",
+            "/v1beta/models/../../admin",
+            "/v1beta/models/%2e%2e/%2E%2E/admin",
+            "/v1beta/models/x/.%2e/admin",
+            "/v1beta/models/x/..\\..\\admin",
+            "//evil.example/v1/chat/completions",
+            "http://evil.example/v1/chat/completions",
+            "http://user@evil.example/v1/models/x",
+        ] {
+            assert_eq!(sent(target), None, "{target}");
+        }
+    }
 }
