@@ -63,6 +63,21 @@ fn vectors() {
     assert!(n >= 39)
 }
 #[test]
+fn quoted_table_separators() {
+    for sep in [',', '\t', '|'] {
+        let row = format!("1{sep}\"one{sep}two\"{sep}3\n");
+        let input = format!("id{sep}name{sep}count\n{}", row.repeat(24));
+        assert_eq!(detect::classify(&input), "table");
+        let engine = Engine::new("").unwrap();
+        let mut state = engine.state(1);
+        let view = engine.transform(&input, Mode::Pack, &mut state, 1).unwrap();
+        let expected = format!("$0=\"one{sep}two\"\n1|$0|3\n");
+        assert!(view.payload.contains(&expected));
+        assert_eq!(state.restore(&view, 1).unwrap(), input);
+    }
+}
+
+#[test]
 fn integrity() {
     let engine = Engine::new("").unwrap();
     let mut state = engine.state(1);

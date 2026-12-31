@@ -1,19 +1,20 @@
+use crate::detect::cells;
 use std::collections::BTreeMap;
 pub fn summarize(s: &str) -> String {
     let lines: Vec<_> = s.lines().collect();
     if lines.len() < 9 {
         return super::text::edges(s);
     }
-    let sep = if lines[0].contains('\t') {
+    let sep = if cells(lines[0], '\t').nth(1).is_some() {
         '\t'
-    } else if lines[0].contains('|') {
+    } else if cells(lines[0], '|').nth(1).is_some() {
         '|'
     } else {
         ','
     };
     let mut counts = BTreeMap::new();
     for line in &lines[1..] {
-        for cell in line.split(sep) {
+        for cell in cells(line, sep) {
             if cell.len() > 4 {
                 *counts.entry(cell.trim()).or_insert(0) += 1
             }
@@ -33,8 +34,7 @@ pub fn summarize(s: &str) -> String {
         .chain(lines.iter().rev().take(2).rev())
     {
         out.push_str(
-            &line
-                .split(sep)
+            &cells(line, sep)
                 .map(|k| dict.get(k.trim()).map_or(k.trim(), String::as_str))
                 .collect::<Vec<_>>()
                 .join("|"),

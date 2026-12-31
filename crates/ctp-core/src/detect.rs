@@ -1,3 +1,22 @@
+// Keep each cell's original spelling. A doubled quote toggles twice, so the
+// next separator is still inside the quoted field.
+pub(crate) fn cells(line: &str, sep: char) -> impl Iterator<Item = &str> {
+    let mut quoted = false;
+    let mut start = true;
+    line.split(move |ch| {
+        if ch == '"' && (start || quoted) {
+            quoted = !quoted;
+            start = !quoted;
+            return false;
+        }
+        if quoted {
+            return false;
+        }
+        start = matches!(ch, ',' | '\t' | '|') || (start && ch == ' ');
+        ch == sep
+    })
+}
+
 pub fn classify(text: &str) -> &'static str {
     let s = text.trim_start();
     let sample = &s[..s.floor_char_boundary(s.len().min(4096))];
@@ -39,12 +58,12 @@ pub fn classify(text: &str) -> &'static str {
     }
     if let Some(first) = sample.lines().next() {
         for c in [',', '\t', '|'] {
-            let n = first.matches(c).count();
-            if n > 0
+            let n = cells(first, c).count();
+            if n > 1
                 && sample
                     .lines()
                     .nth(1)
-                    .is_some_and(|l| l.matches(c).count() == n)
+                    .is_some_and(|l| cells(l, c).count() == n)
             {
                 return "table";
             }

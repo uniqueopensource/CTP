@@ -1,0 +1,6 @@
+{
+  "mode": "pack",
+  "input": "id,label,status\r\n1,\"a,b\",open\r\n2,\"say \"\"hi,there\"\"\",closed\r\n3,\"east,west\",open\r\n4,\"east,west\",open\r\n5,\"east,west\",open\r\n6,\"east,west\",open\r\n7,\"east,west\",open\r\n8,\"east,west\",open\r\n9,\"east,west\",open\r\n10,\"east,west\",open\r\n11,\"east,west\",open\r\n",
+  "policy": "[pack]\ncontent_type=\"table\"\nmin_bytes=1",
+  "contains": "$0=\"east,west\"\n1|\"a,b\"|open\n2|\"say \"\"hi,there\"\"\"|closed\n3|$0|open\n"
+}
