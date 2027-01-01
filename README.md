@@ -133,9 +133,11 @@ The [release checklist](reports/CHANNELS.md) links to the published packages and
 Check archive hashes against the release checklist before extracting. See [release procedures](docs/RELEASE.md), [contributing](CONTRIBUTING.md) and both [MIT](LICENSE-MIT) and [Apache](LICENSE-APACHE) license texts.
 
 <!-- CONTRIBUTORS:START -->
-<h2>Contributors <a href="https://github.com/uniqueopensource/CTP/graphs/contributors"><img src=".github/contributors/count.svg" alt="2" height="20" align="top"/></a></h2>
+<h2>Contributors <a href="https://github.com/uniqueopensource/CTP/graphs/contributors"><img src=".github/contributors/count.svg" alt="4" height="20" align="top"/></a></h2>
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src=".github/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
   <a href="https://github.com/durgeshmatam" title="durgeshmatam"><img src=".github/contributors/durgeshmatam.svg" width="40" height="40" alt="durgeshmatam"/></a>
+  <a href="https://github.com/claude" title="claude"><img src=".github/contributors/claude.svg" width="40" height="40" alt="claude"/></a>
+  <a href="https://github.com/MakaBaka67" title="MakaBaka67"><img src=".github/contributors/makabaka67.svg" width="40" height="40" alt="MakaBaka67"/></a>
 </p>
 <!-- CONTRIBUTORS:END -->
