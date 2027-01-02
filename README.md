@@ -10,7 +10,6 @@ Keep the original values on your device, and check what changed with a signed re
 
 [Specification](spec/CTP-1.0.md) · [Usage](docs/USAGE.md) · [Verification](reports/AUDIT.md) · [Release status](reports/CHANNELS.md) · [Security](SECURITY.md) · [UniqueOSS docs](https://uniqueoss.com/docs/ctp)
 
-[![Tests](https://github.com/uniqueopensource/CTP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/uniqueopensource/CTP/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/@uniqueoss/ctp?logo=npm&logoColor=white&label=npm&color=CB3837)](https://www.npmjs.com/package/@uniqueoss/ctp)
 [![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/ctp?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/ctp)
 [![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/CTP?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/CTP/stargazers)
