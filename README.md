@@ -1,16 +1,56 @@
-# CTP — gzip + HTTPS + signed receipts for AI, APIs, and MCP.
+<div align="center">
 
-[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/ctp?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/ctp)
+<h1><img src="assets/wordmark.svg" height="34" alt="CTP"></h1>
 
-<img src="assets/wordmark.svg" width="210" alt="CTP">
+**Mask sensitive values and pack logs, code and JSON before you send them to AI tools.**
 
-Send a smaller view of a file to a model, keep its original values on your device and check what changed with a signed receipt.
-
-**0.1.0 · Protocol 1.0 · MIT OR Apache-2.0**
+Keep the original values on your device, and check what changed with a signed receipt.
 
 [Try CTP in your browser](https://uniqueopensource.github.io/CTP/) · [Install the MCP server](https://uniqueopensource.github.io/CTP/mcp.html) · [Watch the 38 second demo](https://uniqueopensource.github.io/CTP/demo.html) · [Read the illustrated guide](https://uniqueopensource.github.io/CTP/CTPguide.pdf) · [Download CTP](https://github.com/uniqueopensource/CTP/releases/tag/v0.1.0)
 
 [Specification](spec/CTP-1.0.md) · [Usage](docs/USAGE.md) · [Verification](reports/AUDIT.md) · [Release status](reports/CHANNELS.md) · [Security](SECURITY.md) · [UniqueOSS docs](https://uniqueoss.com/docs/ctp)
+
+[![Tests](https://github.com/uniqueopensource/CTP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/uniqueopensource/CTP/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@uniqueoss/ctp?logo=npm&logoColor=white&label=npm&color=CB3837)](https://www.npmjs.com/package/@uniqueoss/ctp)
+[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/ctp?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/ctp)
+[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/CTP?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/CTP/stargazers)
+[![License](https://img.shields.io/badge/license-MIT%20or%20Apache%202.0-2EA44F)](LICENSE-MIT)
+
+</div>
+
+**npx (Node.js)**
+
+```sh
+npx @uniqueoss/ctp --help
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/uniqueopensource/CTP/main/install.ps1 | iex
+```
+
+**Windows (Command Prompt)**
+
+```bat
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/uniqueopensource/CTP/main/install.ps1 | iex"
+```
+
+**macOS and Linux (Terminal)**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/uniqueopensource/CTP/main/install.sh | sh
+```
+
+Works on a computer without Node.js or Python. Everything it needs comes along. Run it again any time to update.
+
+Then run it. If the command is not found, open a new terminal window first.
+
+```sh
+ctp --help
+```
+
+**0.1.0 · Protocol 1.0 · MIT OR Apache-2.0**
 
 ## Try it
 
