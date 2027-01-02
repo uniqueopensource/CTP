@@ -12,7 +12,6 @@ Keep the original values on your device, and check what changed with a signed re
 
 [![npm version](https://img.shields.io/npm/v/@uniqueoss/ctp?logo=npm&logoColor=white&label=npm&color=CB3837)](https://www.npmjs.com/package/@uniqueoss/ctp)
 [![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/ctp?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/ctp)
-[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/CTP?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/CTP/stargazers)
 [![License](https://img.shields.io/badge/license-MIT%20or%20Apache%202.0-2EA44F)](LICENSE-MIT)
 
 </div>
